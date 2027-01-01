@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { PageHeader, StatusBadge } from "@/components/ui";
+import { CorrectionNotice } from "@/features/cf2/correction-notice";
 import { Stage1PartI } from "@/features/cf2/stage-1-part-i";
 import { Stage21PartII } from "@/features/cf2/stage-2-1-part-ii";
 import { Stage22PartII } from "@/features/cf2/stage-2-2-part-ii";
@@ -54,6 +55,7 @@ export default async function EditClaimPage({ params }: PageProps<"/main/claims/
         }
       />
       <WizardSteps claim={claim} current={stage.slug} />
+      <CorrectionNotice claim={claim} linkToStages />
       <StageForm claim={claim} />
       <nav aria-label="Previous and next stage" className="mt-8 flex justify-between gap-4">
         {previous ? (
