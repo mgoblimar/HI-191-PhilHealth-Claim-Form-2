@@ -3,8 +3,86 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
+// The Supabase database is shared with other class groups. Our tables live in
+// their own "cf2" Postgres schema, and every model and enum needs @@schema("cf2").
+// Never run `prisma migrate dev` or `prisma migrate reset` against it: Prisma
+// treats the other groups' tables as drift and can offer to wipe the database.
+// See "Database rules" in README.md.
 datasource db {
   provider = "postgresql"
+  schemas  = ["cf2"]
 }
 
-// Add models here, then run `npm run db:migrate`.
+enum Role {
+  CLERK
+  PATIENT
+  ADMIN
+
+  @@schema("cf2")
+}
+
+enum ClaimStatus {
+  DRAFT
+  PENDING_PATIENT_SIGNATURE
+  NEEDS_CORRECTION
+  SIGNED
+  APPROVED
+  SUBMITTED
+
+  @@schema("cf2")
+}
+
+model Users {
+  id         Int          @id @default(autoincrement())
+  /// Supabase Auth user id
+  authId     String?      @unique @db.Uuid
+  name       String
+  role       Role
+  /// Clerks only. Belongs to the Health Facility group's table, so no foreign key.
+  facilityId String?
+  /// Patients only. Belongs to the PhilHealth Member group's table, so no foreign key.
+  memberId   String?
+  claims     ClaimForm2[]
+  auditLogs  AuditLogs[]
+
+  @@schema("cf2")
+}
+
+model ClaimForm2 {
+  id              Int         @id @default(autoincrement())
+  seriesNo        String      @unique
+  facilityId      String
+  memberId        String
+  status          ClaimStatus @default(DRAFT)
+  version         Int         @default(1)
+  createdByUserId Int
+  createdBy       Users       @relation(fields: [createdByUserId], references: [id])
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  sentAt          DateTime?
+  approvedAt      DateTime?
+  submittedAt     DateTime?
+
+  // Part II items 1 to 7: Je adds the columns here.
+  // Part II items 8 to 10: MacB adds the columns here.
+  // Part III: Xenix adds the columns in feat/cf2-part-iii.
+  // Part IV: Lea adds the columns here.
+
+  @@index([facilityId, status])
+  @@index([memberId])
+  @@schema("cf2")
+}
+
+model AuditLogs {
+  id      Int      @id @default(autoincrement())
+  action  String
+  /// No foreign key, so the entry outlives a deleted draft.
+  claimId Int?
+  userId  Int
+  user    Users    @relation(fields: [userId], references: [id])
+  role    Role
+  at      DateTime @default(now())
+
+  @@index([claimId])
+  @@schema("cf2")
+}
