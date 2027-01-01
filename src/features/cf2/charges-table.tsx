@@ -34,7 +34,7 @@ export function ChargesTable({ partIIIA, showPayers = true }: { partIIIA: PartII
         <tbody>
           {rows.map(({ label, row, result }) => (
             <tr key={label}>
-              <th scope="row" className="border-b! border-rule!">{label}</th>
+              <th scope="row">{label}</th>
               <td className="num">{peso(row.actual)}</td>
               <td className="num">{peso(result.afterDiscount)}</td>
               <td className="num">{peso(row.benefit)}</td>
@@ -45,7 +45,7 @@ export function ChargesTable({ partIIIA, showPayers = true }: { partIIIA: PartII
         </tbody>
         <tfoot className="font-semibold">
           <tr>
-            <th scope="row" className="border-b-0!">Total</th>
+            <th scope="row">Total</th>
             <td className="num">{peso(totals.grandTotalActual)}</td>
             <td />
             <td />

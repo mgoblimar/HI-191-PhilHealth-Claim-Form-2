@@ -182,7 +182,7 @@ export function buildSeedClaims(now: Date): Claim[] {
         status === "NEEDS_CORRECTION"
           ? {
               parts: ["HCI_CHARGES", "DISCOUNT"],
-              note: "I stayed for three days, not four. My senior citizen discount is also missing.",
+              note: "The supplies were charged twice. My senior citizen discount is also missing.",
               reportedAt: after(4),
             }
           : null,

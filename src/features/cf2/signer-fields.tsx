@@ -145,7 +145,7 @@ export function SignerFields({ signerTypes, patientName, lockPatientName = false
           <input
             type="checkbox"
             name="thumbmarkUsed"
-            className="mt-1 size-4 accent-link"
+            className="mt-1 size-4 shrink-0 accent-link"
             checked={thumbmarkUsed}
             onChange={(event) => {
               setThumbmarkUsed(event.target.checked);

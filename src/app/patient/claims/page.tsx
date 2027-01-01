@@ -32,6 +32,11 @@ export default async function MyClaimsPage() {
           {notices.map((claim) => (
             <Notice key={claim.id}>
               <strong>{claim.seriesNo}:</strong> {claim.patientNotice?.message}
+              {isPending(claim) && (
+                <Link className="link ml-2" href={`/patient/claims/${claim.id}`}>
+                  Review & sign
+                </Link>
+              )}
             </Notice>
           ))}
         </section>

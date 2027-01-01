@@ -104,8 +104,12 @@
   .data-table th {
     @apply border-b-2 border-ink/70 px-3 py-2 text-left align-bottom font-semibold;
   }
-  .data-table td {
+  .data-table td,
+  .data-table th[scope="row"] {
     @apply border-b border-rule px-3 py-2.5 align-top;
+  }
+  .data-table tfoot :is(td, th) {
+    @apply border-b-0;
   }
   .data-table .num {
     @apply text-right tabular-nums;

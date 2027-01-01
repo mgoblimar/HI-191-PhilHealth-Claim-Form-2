@@ -68,7 +68,7 @@ export function SignForm({ claimId, version, patientName, totalCoPay, today, sig
           ))}
         </div>
         <label className="mt-5 flex items-start gap-2 font-semibold">
-          <input type="checkbox" name="agree" required className="mt-1 size-4 accent-link" />I have read and
+          <input type="checkbox" name="agree" required className="mt-1 size-4 shrink-0 accent-link" />I have read and
           agree
         </label>
       </section>

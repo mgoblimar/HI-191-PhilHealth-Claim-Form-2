@@ -6,7 +6,7 @@ export function WizardSteps({ claim, current }: { claim: Claim; current: StageSl
   const reported = new Set(claim.correction?.parts.map((part) => REPORTABLE_PARTS[part].stage));
   return (
     <nav aria-label="Claim stages" className="mb-6 overflow-x-auto">
-      <ol className="grid min-w-3xl grid-cols-6 border-b border-rule">
+      <ol className="grid min-w-2xl grid-cols-6 border-b border-rule">
         {WIZARD_STAGES.map((stage) => (
           <li key={stage.slug}>
             <Link

@@ -28,7 +28,7 @@ function axisTop(max: number): number {
   return step * power;
 }
 
-const compact = new Intl.NumberFormat("en-PH", { notation: "compact" });
+const compact = new Intl.NumberFormat("en-PH", { notation: "compact", maximumFractionDigits: 1 });
 
 export function ChartCard({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -90,7 +90,7 @@ function DataTable({ title, series, groups, format }: ChartProps) {
           <tbody>
             {groups.map((group) => (
               <tr key={group.key}>
-                <th scope="row" className="border-b! border-rule!">{group.label}</th>
+                <th scope="row">{group.label}</th>
                 {series.map(({ key }) => (
                   <td key={key} className="num">
                     {format(group.values[key])}
