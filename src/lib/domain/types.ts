@@ -202,3 +202,23 @@ export interface AuditLog {
   role: Role;
   at: string;
 }
+
+/** Percent taken off the actual charge. */
+export type DiscountRates = Record<Exclude<DiscountType, "NONE">, number>;
+
+/** HCI and PF amounts are stored directly, as the split differs by kind and circular. */
+export interface CaseRate {
+  /** ICD-10 or RVS code. */
+  code: string;
+  description: string;
+  kind: "MEDICAL" | "PROCEDURE";
+  hci: number;
+  pf: number;
+}
+
+export interface Settings {
+  discountRates: DiscountRates;
+  caseRates: CaseRate[];
+  /** How patients sign Part III-B in the portal. */
+  signatureStyle: SignatureStyle;
+}
