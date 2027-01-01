@@ -1,3 +1,5 @@
+import type { SpecialConsiderationsState } from "@/lib/cf2/part2-8-10";
+
 // Shapes shared by every part of the CF2 system. The mock store keeps claims
 // in this form; the Prisma models in prisma/schema.prisma mirror it as columns.
 
@@ -52,6 +54,9 @@ export interface ClaimProfessional {
   accreditationNo: string;
   name: string;
   coPay: number | null;
+  /** Hand-drawn signature (PNG data URL) and the date signed, "mm-dd-yyyy". Set by the item 10 encoder. */
+  signatureDataUrl?: string;
+  dateSigned?: string;
 }
 
 export type SpecialPackage =
@@ -77,6 +82,8 @@ export interface PartII {
   firstCaseRate: string | null;
   secondCaseRate: string | null;
   professionals: ClaimProfessional[];
+  /** Full item 8 detail (session dates, codes). `specialConsiderations` is derived from it. */
+  item8Details?: SpecialConsiderationsState;
 }
 
 export type DiscountType = "NONE" | "SENIOR" | "PWD" | "PERSONAL";
