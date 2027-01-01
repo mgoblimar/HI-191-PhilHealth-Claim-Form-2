@@ -101,21 +101,21 @@ export function SignatureDialog({ title = "Signature", onSave, onClose }: Signat
       ref={dialogRef}
       onClose={onClose}
       onCancel={onClose}
-      className="m-auto w-[min(36rem,94vw)] rounded-xl border border-slate-300 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-900/50 [color-scheme:light]"
+      className="m-auto w-[min(36rem,94vw)] rounded-xl border border-ink/40 bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink/50 [color-scheme:light]"
     >
-      <div className="flex items-center justify-between border-b border-slate-200 px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-rule px-4 py-2.5">
         <h2 className="text-sm font-bold">{title}</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close signature dialog"
-          className="rounded px-2 text-lg leading-none text-slate-500 hover:bg-slate-100"
+          className="rounded px-2 text-lg leading-none text-ink-soft hover:bg-ground"
         >
           ×
         </button>
       </div>
       <div className="p-4">
-        <div className="relative rounded-lg border-2 border-dashed border-slate-300 bg-slate-50">
+        <div className="relative rounded-lg border-2 border-dashed border-ink/40 bg-ground">
           <canvas
             ref={canvasRef}
             onPointerDown={onDown}
@@ -126,18 +126,18 @@ export function SignatureDialog({ title = "Signature", onSave, onClose }: Signat
             className="block h-56 w-full cursor-crosshair touch-none rounded-lg"
           />
           {!hasInk && (
-            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-slate-400">
+            <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-ink-soft">
               Sign here using your mouse or trackpad
             </span>
           )}
-          <span className="pointer-events-none absolute right-3 bottom-8 left-3 border-b border-slate-300" />
+          <span className="pointer-events-none absolute right-3 bottom-8 left-3 border-b border-ink/40" />
         </div>
         <div className="mt-4 flex items-center justify-between">
           <button
             type="button"
             onClick={clear}
             disabled={!hasInk}
-            className="rounded border border-slate-300 px-3 py-1.5 text-sm font-semibold hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded border border-ink/40 px-3 py-1.5 text-sm font-semibold hover:bg-ground disabled:cursor-not-allowed disabled:opacity-40"
           >
             Clear
           </button>
@@ -145,7 +145,7 @@ export function SignatureDialog({ title = "Signature", onSave, onClose }: Signat
             <button
               type="button"
               onClick={onClose}
-              className="rounded border border-slate-300 px-3 py-1.5 text-sm font-semibold hover:bg-slate-50"
+              className="rounded border border-ink/40 px-3 py-1.5 text-sm font-semibold hover:bg-ground"
             >
               Cancel
             </button>
@@ -153,7 +153,7 @@ export function SignatureDialog({ title = "Signature", onSave, onClose }: Signat
               type="button"
               onClick={save}
               disabled={!hasInk}
-              className="rounded border border-sky-600 bg-sky-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded border border-ink/30 bg-green px-3 py-1.5 text-sm font-semibold text-paper hover:bg-green-mid disabled:cursor-not-allowed disabled:opacity-40"
             >
               Save Signature
             </button>

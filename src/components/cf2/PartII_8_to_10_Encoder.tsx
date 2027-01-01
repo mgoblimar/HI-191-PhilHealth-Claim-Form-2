@@ -44,12 +44,12 @@ export interface PartII_8_to_10_EncoderProps {
 /* ------------------------------------------------------------------ */
 
 const inputBase =
-  "w-full rounded border px-2 py-1.5 text-sm font-mono tracking-wide text-slate-900 outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
+  "w-full min-h-10 rounded border px-3 py-2 text-ink outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-ground disabled:text-ink-soft";
 
 function inputCls(state: "ok" | "error" | "warning") {
-  if (state === "error") return `${inputBase} border-red-500 bg-red-50 focus:ring-red-300`;
-  if (state === "warning") return `${inputBase} border-amber-400 bg-amber-50 focus:ring-amber-200`;
-  return `${inputBase} border-slate-300 bg-white focus:ring-sky-300`;
+  if (state === "error") return `${inputBase} border-danger bg-danger-wash focus:ring-danger/40`;
+  if (state === "warning") return `${inputBase} border-yellow-deep bg-notice-wash focus:ring-yellow-deep`;
+  return `${inputBase} border-ink/40 bg-paper focus:ring-green`;
 }
 
 function Message({ issue }: { issue?: ValidationIssue }) {
@@ -57,7 +57,7 @@ function Message({ issue }: { issue?: ValidationIssue }) {
   return (
     <p
       role={issue.severity === "error" ? "alert" : undefined}
-      className={`mt-0.5 text-xs ${issue.severity === "error" ? "text-red-600" : "text-amber-700"}`}
+      className={`mt-0.5 text-xs ${issue.severity === "error" ? "text-danger" : "text-ink-soft"}`}
     >
       {issue.message}
     </p>
@@ -67,7 +67,7 @@ function Message({ issue }: { issue?: ValidationIssue }) {
 function FieldShell({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-0.5 block text-xs font-medium text-slate-600">{label}</span>
+      <span className="mb-0.5 block text-xs font-medium text-ink-soft">{label}</span>
       {children}
     </label>
   );
@@ -122,7 +122,7 @@ function TextField({
     <FieldShell label={label}>
       {prefix ? (
         <div className="relative">
-          <span className="pointer-events-none absolute inset-y-0 left-2 flex items-center text-sm text-slate-500">
+          <span className="pointer-events-none absolute inset-y-0 left-2 flex items-center text-sm text-ink-soft">
             {prefix}
           </span>
           {input}
@@ -184,12 +184,12 @@ function Check({
   className?: string;
 }) {
   return (
-    <label className={`flex cursor-pointer items-center gap-2 text-sm text-slate-800 ${className}`}>
+    <label className={`flex cursor-pointer items-center gap-2 text-sm text-ink ${className}`}>
       <input
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="size-4 shrink-0 accent-sky-600"
+        className="size-4 shrink-0 accent-green-deep"
       />
       <span>{children}</span>
     </label>
@@ -211,29 +211,29 @@ function Package({
 }) {
   return (
     <section
-      className={`rounded-lg border ${enabled ? "border-sky-400 bg-white shadow-sm" : "border-slate-200 bg-slate-50"}`}
+      className={`rounded-md border ${enabled ? "border-green bg-paper shadow-sm" : "border-rule bg-ground"}`}
     >
       <label className="flex cursor-pointer items-center gap-3 px-3 py-2">
         <input
           type="checkbox"
           checked={enabled}
           onChange={(e) => onToggle(e.target.checked)}
-          className="size-4 accent-sky-600"
+          className="size-4 accent-green-deep"
         />
-        <span className="rounded bg-sky-100 px-1.5 py-0.5 text-xs font-bold text-sky-800">{code}</span>
-        <span className="text-sm font-semibold text-slate-800">{title}</span>
+        <span className="rounded bg-green/25 px-1.5 py-0.5 text-xs font-bold text-ink">{code}</span>
+        <span className="text-sm font-semibold text-ink">{title}</span>
       </label>
-      {enabled && <div className="border-t border-slate-200 px-3 py-3">{children}</div>}
+      {enabled && <div className="border-t border-rule px-3 py-3">{children}</div>}
     </section>
   );
 }
 
 function ItemHeading({ no, title, hint }: { no: string; title: string; hint?: string }) {
   return (
-    <header className="mb-3 flex flex-wrap items-baseline gap-2 border-b-2 border-slate-800 pb-1">
-      <span className="rounded bg-slate-800 px-2 py-0.5 text-sm font-bold text-white">{no}</span>
-      <h2 className="text-base font-bold text-slate-900">{title}</h2>
-      {hint && <span className="text-xs text-slate-500">{hint}</span>}
+    <header className="mb-4 flex flex-wrap items-baseline gap-2">
+      <span className="rounded bg-green px-2 py-0.5 text-sm font-bold text-ink">{no}</span>
+      <h2 className="text-lg font-bold">{title}</h2>
+      {hint && <span className="text-xs text-ink-soft">{hint}</span>}
     </header>
   );
 }
@@ -286,8 +286,8 @@ function SessionDates({
             <span
               key={`${d}-${i}`}
               title={bad?.message}
-              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs ${
-                bad ? "border-red-400 bg-red-50 text-red-700" : "border-slate-300 bg-slate-100 text-slate-800"
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs ${
+                bad ? "border-danger bg-danger-wash text-danger" : "border-ink/40 bg-ground text-ink"
               }`}
             >
               {d}
@@ -295,7 +295,7 @@ function SessionDates({
                 type="button"
                 aria-label={`Remove session date ${d}`}
                 onClick={() => onChange(dates.filter((_, idx) => idx !== i))}
-                className="rounded px-0.5 text-slate-500 hover:bg-slate-300 hover:text-slate-900"
+                className="rounded px-0.5 text-ink-soft hover:bg-rule hover:text-ink"
               >
                 ×
               </button>
@@ -315,17 +315,17 @@ function SessionDates({
             setHint(null);
           }}
           onKeyDown={onKeyDown}
-          className="w-36 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-xs outline-none focus:ring-2 focus:ring-sky-300"
+          className="w-36 rounded border border-ink/40 bg-paper px-2 py-1 text-xs outline-none focus:ring-2 focus:ring-green"
         />
         <button
           type="button"
           onClick={commit}
-          className="rounded border border-sky-600 px-2 py-1 text-xs font-semibold text-sky-700 hover:bg-sky-50"
+          className="rounded border border-ink/30 px-2 py-1 text-xs font-semibold text-link hover:bg-ground"
         >
           + Add
         </button>
       </div>
-      {hint && <p className="mt-1 text-xs text-red-600">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-danger">{hint}</p>}
     </div>
   );
 }
@@ -374,23 +374,23 @@ export function PartII_8_to_10_Encoder({
   const ab = item8.animalBite;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {/* ============================ ITEM 8 ============================ */}
-      <section aria-label="Item 8 Special Considerations">
+      <section className="panel" aria-label="Item 8 Special Considerations">
         <ItemHeading no="8" title="Special Considerations" hint="Enable only the packages that apply" />
 
         <div className="space-y-3">
           {/* 8.a */}
-          <section className="rounded-lg border border-slate-300 bg-white">
+          <section className="rounded-md border border-ink/40 bg-paper">
             <div className="flex flex-wrap items-center gap-3 px-3 py-2">
-              <span className="rounded bg-sky-100 px-1.5 py-0.5 text-xs font-bold text-sky-800">8.a</span>
-              <span className="text-sm font-semibold text-slate-800">Repetitive Procedures</span>
-              <span className="text-xs text-slate-500">
+              <span className="rounded bg-green/25 px-1.5 py-0.5 text-xs font-bold text-ink">8.a</span>
+              <span className="text-sm font-semibold text-ink">Repetitive Procedures</span>
+              <span className="text-xs text-ink-soft">
                 Check and enumerate session dates [{DATE_FORMAT_LABEL}]. For chemotherapy, verify the
                 applicable PhilHealth guidelines.
               </span>
             </div>
-            <div className="grid gap-x-6 gap-y-2 border-t border-slate-200 px-3 py-3 md:grid-cols-2">
+            <div className="grid gap-x-6 gap-y-2 border-t border-rule px-3 py-3 md:grid-cols-2">
               {REPETITIVE_PROCEDURES.map(({ key, label }) => {
                 const p = item8.repetitive[key];
                 const setP = (next: typeof p) =>
@@ -400,7 +400,7 @@ export function PartII_8_to_10_Encoder({
                     <Check checked={p.checked} onChange={(c) => setP({ ...p, checked: c })}>
                       <span className="font-medium">{label}</span>
                       {p.checked && (
-                        <span className="ml-2 text-xs text-slate-500">
+                        <span className="ml-2 text-xs text-ink-soft">
                           {p.dates.length} session{p.dates.length === 1 ? "" : "s"}
                         </span>
                       )}
@@ -427,7 +427,7 @@ export function PartII_8_to_10_Encoder({
                           </div>
                         )}
                         {key === "chemotherapy" && (
-                          <p className="mt-1 ml-6 text-xs text-amber-700">
+                          <p className="mt-1 ml-6 text-xs text-ink-soft">
                             Verify chemotherapy guidelines before encoding session dates.
                           </p>
                         )}
@@ -469,7 +469,7 @@ export function PartII_8_to_10_Encoder({
             enabled={item8.mcp.enabled}
             onToggle={(enabled) => setItem8({ mcp: { ...item8.mcp, enabled } })}
           >
-            <p className="mb-2 text-xs text-slate-500">
+            <p className="mb-2 text-xs text-ink-soft">
               Enumerate four pre-natal check-up dates [{DATE_FORMAT_LABEL}].
             </p>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -513,7 +513,7 @@ export function PartII_8_to_10_Encoder({
                     name="tb-dots-phase"
                     checked={item8.tbDots.phase === phase}
                     onChange={() => setItem8({ tbDots: { ...item8.tbDots, phase } })}
-                    className="size-4 accent-sky-600"
+                    className="size-4 accent-green-deep"
                   />
                   {label}
                 </label>
@@ -529,7 +529,7 @@ export function PartII_8_to_10_Encoder({
             enabled={ab.enabled}
             onToggle={(enabled) => setItem8({ animalBite: { ...ab, enabled } })}
           >
-            <p className="mb-2 text-xs text-slate-500">
+            <p className="mb-2 text-xs text-ink-soft">
               Dates [{DATE_FORMAT_LABEL}] when doses were given. ARV = Anti-Rabies Vaccine, RIG = Rabies
               Immunoglobulin.
             </p>
@@ -579,7 +579,7 @@ export function PartII_8_to_10_Encoder({
             onToggle={(enabled) => setItem8({ newborn: { ...nb, enabled } })}
           >
             <div className="space-y-4">
-              <div className="rounded border border-slate-200 p-2">
+              <div className="rounded border border-rule p-2">
                 <Check
                   checked={nb.essentialNewbornCare.enabled}
                   onChange={(enabled) =>
@@ -595,7 +595,7 @@ export function PartII_8_to_10_Encoder({
                 </Check>
                 {nb.essentialNewbornCare.enabled && (
                   <div className="mt-2 ml-6">
-                    <p className="mb-1 text-xs text-slate-500">
+                    <p className="mb-1 text-xs text-ink-soft">
                       Four time-bound interventions: immediate drying, early skin-to-skin contact, timely cord
                       clamping, non-separation of mother/baby.
                     </p>
@@ -622,7 +622,7 @@ export function PartII_8_to_10_Encoder({
                               },
                             })
                           }
-                          className="rounded border border-slate-300 px-2 py-0.5 text-slate-700 hover:bg-slate-100"
+                          className="rounded border border-ink/40 px-2 py-0.5 text-ink hover:bg-ground"
                         >
                           {text}
                         </button>
@@ -660,7 +660,7 @@ export function PartII_8_to_10_Encoder({
                 <span className="font-semibold">Newborn Hearing Screening Test</span>
               </Check>
 
-              <div className="rounded border border-slate-200 p-2">
+              <div className="rounded border border-rule p-2">
                 <Check
                   checked={nb.newbornScreening.enabled}
                   onChange={(enabled) =>
@@ -684,7 +684,7 @@ export function PartII_8_to_10_Encoder({
                       issue={issue("item8.newborn.labNumber")}
                       reveal={showAllErrors}
                     />
-                    <p className="mt-1 text-xs italic text-slate-500">
+                    <p className="mt-1 text-xs italic text-ink-soft">
                       For Newborn Screening, please attach the NBS Filter Sticker on the printed form.
                     </p>
                   </div>
@@ -717,7 +717,7 @@ export function PartII_8_to_10_Encoder({
       </section>
 
       {/* ============================ ITEM 9 ============================ */}
-      <section aria-label="Item 9 PhilHealth Benefits">
+      <section className="panel" aria-label="Item 9 PhilHealth Benefits">
         <ItemHeading no="9" title="PhilHealth Benefits" hint="ICD-10 or RVS Code" />
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField
@@ -740,7 +740,7 @@ export function PartII_8_to_10_Encoder({
       </section>
 
       {/* ============================ ITEM 10 =========================== */}
-      <section aria-label="Item 10 Accredited Health Care Professionals">
+      <section className="panel" aria-label="Item 10 Accredited Health Care Professionals">
         <ItemHeading
           no="10"
           title="Accredited Health Care Professional & Fees/Charges"
@@ -751,14 +751,14 @@ export function PartII_8_to_10_Encoder({
             const base = `item10.${e.id}`;
             const withCoPay = e.coPayMode === "WITH_COPAY";
             return (
-              <article key={e.id} className="rounded-lg border border-slate-300 bg-white">
-                <div className="flex items-center justify-between border-b border-slate-200 px-3 py-1.5">
-                  <h3 className="text-sm font-semibold text-slate-800">Professional #{idx + 1}</h3>
+              <article key={e.id} className="rounded-md border border-ink/40 bg-paper">
+                <div className="flex items-center justify-between border-b border-rule px-3 py-1.5">
+                  <h3 className="text-sm font-semibold text-ink">Professional #{idx + 1}</h3>
                   <button
                     type="button"
                     onClick={() => removePf(e.id)}
                     disabled={item10.length <= 1}
-                    className="rounded px-2 py-0.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:bg-transparent"
+                    className="rounded px-2 py-0.5 text-xs font-semibold text-danger hover:bg-danger-wash disabled:cursor-not-allowed disabled:text-ink-soft disabled:hover:bg-transparent"
                   >
                     Remove
                   </button>
@@ -776,7 +776,7 @@ export function PartII_8_to_10_Encoder({
                       placeholder="####-#########-#"
                     />
                     <div>
-                      <span className="mb-0.5 block text-xs font-medium text-slate-600">
+                      <span className="mb-0.5 block text-xs font-medium text-ink-soft">
                         Signature Over Printed Name
                       </span>
                       <div className="flex items-stretch gap-2">
@@ -784,10 +784,10 @@ export function PartII_8_to_10_Encoder({
                           type="button"
                           onClick={() => setSigningId(e.id)}
                           aria-label={e.signatureDataUrl ? "Re-sign" : "Add signature"}
-                          className={`flex h-16 w-40 shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-white text-xs font-semibold ${
+                          className={`flex h-16 w-40 shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-paper text-xs font-semibold ${
                             e.signatureDataUrl
-                              ? "border-slate-300 hover:border-sky-400"
-                              : "border-dashed border-sky-400 text-sky-700 hover:bg-sky-50"
+                              ? "border-ink/40 hover:border-green"
+                              : "border-dashed border-green text-link hover:bg-ground"
                           }`}
                         >
                           {e.signatureDataUrl ? (
@@ -802,14 +802,14 @@ export function PartII_8_to_10_Encoder({
                             <button
                               type="button"
                               onClick={() => setSigningId(e.id)}
-                              className="font-semibold text-sky-700 hover:underline"
+                              className="font-semibold text-link hover:underline"
                             >
                               Re-sign
                             </button>
                             <button
                               type="button"
                               onClick={() => setPf(e.id, { signatureDataUrl: "" })}
-                              className="font-semibold text-red-600 hover:underline"
+                              className="font-semibold text-danger hover:underline"
                             >
                               Remove
                             </button>
@@ -836,15 +836,15 @@ export function PartII_8_to_10_Encoder({
                     </div>
                   </div>
 
-                  <fieldset className="space-y-2 rounded border border-slate-200 bg-slate-50 p-3">
-                    <legend className="px-1 text-xs font-medium text-slate-600">Details</legend>
+                  <fieldset className="space-y-2 rounded border border-rule bg-ground p-3">
+                    <legend className="px-1 text-xs font-medium text-ink-soft">Details</legend>
                     <label className="flex cursor-pointer items-center gap-2 text-sm">
                       <input
                         type="radio"
                         name={`copay-${e.id}`}
                         checked={e.coPayMode === "NO_COPAY"}
                         onChange={() => setPf(e.id, { coPayMode: "NO_COPAY", coPayAmount: "" })}
-                        className="size-4 accent-sky-600"
+                        className="size-4 accent-green-deep"
                       />
                       No co-pay on top of PhilHealth Benefit
                     </label>
@@ -854,7 +854,7 @@ export function PartII_8_to_10_Encoder({
                         name={`copay-${e.id}`}
                         checked={withCoPay}
                         onChange={() => setPf(e.id, { coPayMode: "WITH_COPAY" })}
-                        className="size-4 accent-sky-600"
+                        className="size-4 accent-green-deep"
                       />
                       With co-pay on top of PhilHealth Benefit
                     </label>
@@ -884,18 +884,18 @@ export function PartII_8_to_10_Encoder({
           <button
             type="button"
             onClick={addPf}
-            className="rounded border border-sky-600 px-3 py-1.5 text-sm font-semibold text-sky-700 hover:bg-sky-50"
+            className="rounded border border-ink/30 px-3 py-1.5 text-sm font-semibold text-link hover:bg-ground"
           >
             + Add Professional
           </button>
           <div
-            className="rounded-lg border border-slate-300 bg-slate-100 px-4 py-2 text-sm"
+            className="rounded-md border border-ink/40 bg-ground px-4 py-2 text-sm"
             aria-live="polite"
           >
-            <span className="text-slate-600">
+            <span className="text-ink-soft">
               Total declared co-pay ({coPayCount} professional{coPayCount === 1 ? "" : "s"}):{" "}
             </span>
-            <strong className="font-mono text-base text-slate-900">{formatPhp(coPayTotal)}</strong>
+            <strong className="text-base text-ink">{formatPhp(coPayTotal)}</strong>
           </div>
         </div>
       </section>
