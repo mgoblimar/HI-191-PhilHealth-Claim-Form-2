@@ -2,7 +2,7 @@
 
 A web app for encoding and managing PhilHealth Claim Form 2 (CF2, revised September 2018). Machine problem for HI 191. This is a class project, not an official PhilHealth system.
 
-**Status:** portals, sign-in and the claim workflow run on mock data. Pages that still need their owner are marked "For … to build".
+**Status:** portals, sign-in, the claim workflow, Part III and Reports run on mock data. Pages that still need their owner are marked "For … to build".
 
 ## Stack
 
@@ -45,6 +45,15 @@ Mock data is saved in `.mock-data/`, which git ignores. Delete that folder to st
 - Changing Part II or Part III-A after the claim was sent returns it to `DRAFT`, clears the signature and shows the patient a notice.
 
 These rules live in `src/lib/domain/workflow.ts`.
+
+## Part III
+
+- `computePartIIIA` in `src/lib/domain/part-iii-a.ts` computes each co-pay, `max(0, actual - discount - benefit)`, and picks the option to tick on the form. The server runs it again on every save.
+- The PhilHealth benefit comes from the case rates in Part II item 9. The amounts in `src/lib/data/default-settings.ts` are **samples, not real rates**. A second medical case rate pays 20% hospital and 30% professional fee; a second procedure pays 10% and 40%.
+- Patients sign with a typed name or a drawn signature. Switch between them in Admin Portal → Settings, where the discount rates are too.
+- If the patient cannot use the portal, the clerk uploads the signed page or records a representative in Stage 3.2.
+- Uploaded scans and signatures are served by `src/app/api/claims/[id]/files/[kind]`, which checks that the user may open the claim.
+- Settings has no table in `prisma/schema.prisma` yet. The group needs to agree on one.
 
 ## Adding your part
 
