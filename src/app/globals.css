@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+/* PhilHealth palette. The two dark greens are derived for readable text:
+   the brand greens and yellows are too light for text on white. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-yellow: #fce300;
+  --brand-green: #78be20;
+  --brand-green-2: #6cc24a;
+  --brand-green-3: #43b02a;
+  --brand-yellow-2: #f6eb61;
+  --brand-yellow-3: #ece81a;
+
+  --ink: #14291a;
+  --ink-soft: #4b5f50;
+  --link: #256b1b;
+  --paper: #ffffff;
+  --ground: #f4f7f0;
+  --rule: #d5dfcf;
+  --danger: #b3261e;
+  --danger-wash: #fdeeec;
+  --notice-wash: #fdf9cf;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-yellow: var(--brand-yellow);
+  --color-yellow-soft: var(--brand-yellow-2);
+  --color-yellow-deep: var(--brand-yellow-3);
+  --color-green: var(--brand-green);
+  --color-green-mid: var(--brand-green-2);
+  --color-green-deep: var(--brand-green-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-link: var(--link);
+  --color-paper: var(--paper);
+  --color-ground: var(--ground);
+  --color-rule: var(--rule);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-notice-wash: var(--notice-wash);
+  --font-sans: var(--font-public-sans);
+  --font-display: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .panel {
+    @apply rounded-md border border-rule bg-paper p-5;
+  }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-green bg-green text-ink hover:border-green-mid hover:bg-green-mid active:bg-green-deep;
+  }
+  .btn-secondary {
+    @apply border-ink/30 bg-paper text-ink hover:border-ink hover:bg-ground;
+  }
+  .btn-danger {
+    @apply border-danger/40 bg-paper text-danger hover:border-danger hover:bg-danger-wash;
+  }
+  .link {
+    @apply text-link font-semibold underline decoration-green decoration-2 underline-offset-4 hover:decoration-link;
+  }
+  .field {
+    @apply w-full min-h-10 rounded border border-ink/40 bg-paper px-3 py-2 text-ink aria-invalid:border-danger aria-invalid:bg-danger-wash disabled:bg-ground disabled:text-ink-soft;
+  }
+  .data-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .data-table th {
+    @apply border-b-2 border-ink/70 px-3 py-2 text-left align-bottom font-semibold;
+  }
+  .data-table td {
+    @apply border-b border-rule px-3 py-2.5 align-top;
+  }
+  .data-table .num {
+    @apply text-right tabular-nums;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .panel {
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }
