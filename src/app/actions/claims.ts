@@ -4,12 +4,19 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { runAction, type ActionResult } from "@/lib/action-result";
 import { requireRole } from "@/lib/auth/session";
-import { approve, createClaim, deleteClaim, savePartII, submit } from "@/lib/data/claims";
+import { approve, createClaim, deleteClaim, savePartII, savePartIV, submit } from "@/lib/data/claims";
 import { buildSamplePartII } from "@/lib/data/seed";
+import { WorkflowError } from "@/lib/domain/workflow";
 
 const claimRef = z.object({
   claimId: z.coerce.number().int().positive(),
   version: z.coerce.number().int().positive(),
+});
+
+const partIVSchema = z.object({
+  representativeName: z.string().trim().min(1, "Enter the HCI representative's name.").transform((v) => v.toUpperCase()),
+  designation: z.string().trim().min(1, "Enter the official capacity or designation.").transform((v) => v.toUpperCase()),
+  dateSigned: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid date signed."),
 });
 
 export async function startClaim(formData: FormData): Promise<ActionResult> {
@@ -33,6 +40,18 @@ export async function fillSamplePartII(formData: FormData): Promise<ActionResult
   const user = await requireRole("CLERK");
   const { claimId, version } = claimRef.parse(Object.fromEntries(formData));
   return runAction(() => savePartII(user, claimId, version, buildSamplePartII(new Date())));
+}
+
+export async function savePartIVAction(formData: FormData): Promise<ActionResult> {
+  const user = await requireRole("CLERK");
+  const { claimId, version } = claimRef.parse(Object.fromEntries(formData));
+  const parsed = partIVSchema.safeParse(Object.fromEntries(formData));
+  return runAction(() => {
+    if (!parsed.success) {
+      throw new WorkflowError(parsed.error.issues[0]?.message ?? "Check the Part IV details.");
+    }
+    savePartIV(user, claimId, version, parsed.data);
+  });
 }
 
 export async function approveSignedClaim(formData: FormData): Promise<ActionResult> {

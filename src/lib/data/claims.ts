@@ -1,5 +1,6 @@
 import "server-only";
-import type { AuditAction, Claim, PartII, User } from "@/lib/domain/types";
+import { isDeepStrictEqual } from "node:util";
+import type { AuditAction, Claim, PartII, PartIV, User } from "@/lib/domain/types";
 import { approveClaim, editClaim, submitClaim, WorkflowError } from "@/lib/domain/workflow";
 import { MEMBERS } from "./accounts";
 import { EMPTY_PART_II } from "./seed";
@@ -78,6 +79,7 @@ export function createClaim(user: User, memberId: string): Claim {
     partII: EMPTY_PART_II,
     partIIIA: null,
     partIIIB: null,
+    partIV: null,
     correction: null,
     patientNotice: null,
     createdByUserId: user.id,
@@ -126,6 +128,23 @@ export function savePartII(user: User, id: number, version: number, partII: Part
   return changeClaim(user, id, version, (claim, now) => {
     const result = editClaim(claim, { partII }, now);
     return { claim: result.claim, audit: editAudit(claim, result.claim, result.signatureCleared) };
+  });
+}
+
+/** For stage 4. Does not clear the patient's signature. */
+export function savePartIV(user: User, id: number, version: number, partIV: PartIV): Claim {
+  requireClerk(user);
+  return changeClaim(user, id, version, (claim, now) => {
+    if (claim.status === "SUBMITTED") {
+      throw new WorkflowError("Submitted claims can no longer be edited.");
+    }
+    if (isDeepStrictEqual(claim.partIV, partIV)) {
+      return { claim, audit: [] };
+    }
+    return {
+      claim: { ...claim, partIV, version: claim.version + 1, updatedAt: now },
+      audit: ["CLAIM_EDITED"],
+    };
   });
 }
 

@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { makePartII } from "@/test/factories";
 import { MEMBERS, USERS } from "./accounts";
-import { createClaim, deleteClaim, getClaim, listClaims, savePartII } from "./claims";
+import { createClaim, deleteClaim, getClaim, listClaims, savePartII, savePartIV } from "./claims";
 import { readDb } from "./store";
 
 const [clerkOne, clerkTwo, ana, , admin] = USERS;
@@ -70,5 +70,28 @@ describe("changing a claim", () => {
     deleteClaim(clerkOne, first.id);
     expect(getClaim(clerkOne, first.id)).toBeNull();
     expect(createClaim(clerkOne, MEMBERS[0].id).seriesNo).not.toBe(first.seriesNo);
+  });
+
+  test("saves Part IV for the claim's facility clerk and logs the edit", () => {
+    const claim = createClaim(clerkOne, MEMBERS[0].id);
+    const updated = savePartIV(clerkOne, claim.id, claim.version, {
+      representativeName: "JUAN DELA CRUZ",
+      designation: "BILLING CLERK",
+      dateSigned: "2027-01-01",
+    });
+    expect(updated.partIV).toEqual({
+      representativeName: "JUAN DELA CRUZ",
+      designation: "BILLING CLERK",
+      dateSigned: "2027-01-01",
+    });
+    expect(updated.version).toBe(claim.version + 1);
+    expect(readDb().auditLogs.at(-1)).toMatchObject({ action: "CLAIM_EDITED", claimId: claim.id });
+    expect(() =>
+      savePartIV(clerkTwo, claim.id, updated.version, {
+        representativeName: "OTHER CLERK",
+        designation: "CLERK",
+        dateSigned: "2027-01-01",
+      }),
+    ).toThrow();
   });
 });

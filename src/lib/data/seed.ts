@@ -67,6 +67,7 @@ export function buildSeedClaims(now: Date): Claim[] {
       },
       partIIIA: null,
       partIIIB: null,
+      partIV: null,
       correction: null,
       patientNotice: null,
       createdByUserId: sample.facilityId === "F1" ? 1 : 2,

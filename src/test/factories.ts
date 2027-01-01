@@ -73,6 +73,7 @@ export function makeClaim(overrides: Partial<Claim> = {}): Claim {
     partII: makePartII(),
     partIIIA: makePartIIIA(),
     partIIIB: null,
+    partIV: null,
     correction: null,
     patientNotice: null,
     createdByUserId: 1,

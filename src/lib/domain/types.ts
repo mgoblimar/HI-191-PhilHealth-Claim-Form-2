@@ -138,6 +138,13 @@ export interface PartIIIB {
   signedAt: string;
 }
 
+export interface PartIV {
+  representativeName: string;
+  designation: string;
+  /** Date signed, "YYYY-MM-DD". */
+  dateSigned: string;
+}
+
 /** Parts a patient can mark as wrong. Each maps to a wizard stage in status.ts. */
 export type ReportablePart =
   | "FACILITY"
@@ -167,6 +174,7 @@ export interface Claim {
   partII: PartII;
   partIIIA: PartIIIA | null;
   partIIIB: PartIIIB | null;
+  partIV: PartIV | null;
   /** Latest patient report. Kept through the clerk's edits until the claim is sent again. */
   correction: Correction | null;
   /** In-app notice shown to the patient on My Claims. */
