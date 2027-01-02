@@ -1,7 +1,8 @@
 import "server-only";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { AuditAction, AuditLog, Claim, User } from "@/lib/domain/types";
+import type { AuditAction, AuditLog, Claim, Settings, User } from "@/lib/domain/types";
+import { DEFAULT_SETTINGS } from "./default-settings";
 import { buildSeedClaims } from "./seed";
 
 // Mock database: one JSON file, created from sample data on first use and
@@ -18,6 +19,7 @@ export interface Db {
   claims: Claim[];
   auditLogs: AuditLog[];
   sessions: Session[];
+  settings: Settings;
   /** Never reused, even after a claim is deleted. */
   nextClaimId: number;
 }
@@ -44,11 +46,18 @@ export function readDb(): Db {
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     const claims = buildSeedClaims(new Date());
-    const seeded: Db = { claims, auditLogs: [], sessions: [], nextClaimId: claims.length + 1 };
+    const seeded: Db = {
+      claims,
+      auditLogs: [],
+      sessions: [],
+      settings: DEFAULT_SETTINGS,
+      nextClaimId: claims.length + 1,
+    };
     save(seeded);
     return seeded;
   }
-  return JSON.parse(text) as Db;
+  // Files made before the settings existed get the defaults.
+  return { settings: DEFAULT_SETTINGS, ...(JSON.parse(text) as Omit<Db, "settings">) };
 }
 
 /** Reads, updates and writes in one synchronous step, so requests cannot interleave. */
