@@ -1,7 +1,7 @@
 import type { SpecialConsiderationsState } from "@/lib/cf2/part2-8-10";
 
 // Shapes shared by every part of the CF2 system. The mock store keeps claims
-// in this form; the Prisma models in prisma/schema.prisma mirror it as columns.
+// in this form; the Prisma models in prisma/schema.prisma mirror it as tables.
 
 export type Role = "CLERK" | "PATIENT" | "ADMIN";
 

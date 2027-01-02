@@ -53,6 +53,7 @@ These rules live in `src/lib/domain/workflow.ts`.
 - Patients sign with a typed name or a drawn signature. Switch between them in Admin Portal → Settings, where the discount rates are too.
 - If the patient cannot use the portal, the clerk uploads the signed page or records a representative in Stage 3.2.
 - Uploaded scans and signatures are served by `src/app/api/claims/[id]/files/[kind]`, which checks that the user may open the claim.
+- In the database, Part III-A is the `ClaimCharges` table and Part III-B is `MemberConsent`, each with at most one row per claim. Clearing a signature deletes the `MemberConsent` row.
 - Settings has no table in `prisma/schema.prisma` yet. The group needs to agree on one.
 
 ## Adding your part
