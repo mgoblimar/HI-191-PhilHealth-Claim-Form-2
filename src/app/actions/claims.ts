@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { runAction, type ActionResult } from "@/lib/action-result";
 import { requireRole } from "@/lib/auth/session";
+import { applyPartII17DraftToPartII } from "@/lib/cf2/part2-1-7-mapping";
+import { normalizePartII17Draft, validatePartII17Draft } from "@/lib/cf2/part2-1-7";
 import { applyDraftToPartII } from "@/lib/cf2/part2-8-10-mapping";
 import { normalizeDraft, validateDraft } from "@/lib/cf2/part2-8-10";
 import { approve, createClaim, deleteClaim, getClaim, savePartII, savePartIV, submit } from "@/lib/data/claims";
@@ -42,6 +44,25 @@ export async function fillSamplePartII(formData: FormData): Promise<ActionResult
   const user = await requireRole("CLERK");
   const { claimId, version } = claimRef.parse(Object.fromEntries(formData));
   return runAction(() => savePartII(user, claimId, version, buildSamplePartII(new Date())));
+}
+
+/** Stage 2.1: saves items 1 to 7, leaving items 8 to 10 as they are. */
+export async function savePartII17Action(formData: FormData): Promise<ActionResult> {
+  const user = await requireRole("CLERK");
+  const { claimId, version } = claimRef.parse(Object.fromEntries(formData));
+  let draft;
+  try {
+    draft = normalizePartII17Draft(JSON.parse(String(formData.get("draft") ?? "")));
+  } catch {
+    return { error: "The form data could not be read. Reload the page and try again." };
+  }
+  const firstError = validatePartII17Draft(draft).find((issue) => issue.severity === "error");
+  if (firstError) return { error: firstError.message };
+  return runAction(() => {
+    const claim = getClaim(user, claimId);
+    if (!claim) throw new WorkflowError("Claim not found.");
+    savePartII(user, claimId, version, applyPartII17DraftToPartII(claim.partII, draft));
+  });
 }
 
 /** Stage 2.2: saves items 8 to 10 from the encoder's draft, leaving items 1 to 7 as they are. */

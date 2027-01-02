@@ -1,0 +1,27 @@
+name: Conflicts
+
+# GitHub skips pull_request workflows while a branch conflicts with main, so
+# this runs on every push to a branch instead. The result also shows on the
+# branch's pull request.
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conflicts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conflicts:
+    name: no conflicts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: bash scripts/check-conflicts.sh origin/main HEAD

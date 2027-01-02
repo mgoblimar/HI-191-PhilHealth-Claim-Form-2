@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
-import type { ReactNode } from "react";
+import { startTransition, useActionState } from "react";
+import type { ReactNode, SyntheticEvent } from "react";
 import type { ActionResult } from "@/lib/action-result";
 
 interface ActionFormProps {
@@ -30,13 +30,17 @@ export function ActionForm({
     (_previous, formData) => action(formData),
     {},
   );
+
+  /** React clears a form after its action runs. Running it here keeps the input when there is an error. */
+  function submit(event: SyntheticEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (confirm && !window.confirm(confirm)) return;
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => formAction(formData));
+  }
+
   return (
-    <form
-      action={formAction}
-      onSubmit={(event) => {
-        if (confirm && !window.confirm(confirm)) event.preventDefault();
-      }}
-    >
+    <form action={formAction} onSubmit={submit}>
       {Object.entries(values).map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
       ))}

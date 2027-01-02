@@ -1,11 +1,21 @@
-import { Placeholder } from "@/components/placeholder";
+import { getSettings } from "@/lib/data/part-iii";
+import { computeBenefit } from "@/lib/domain/part-iii-a";
+import type { Claim } from "@/lib/domain/types";
+import { ChargesForm } from "./charges-form";
 
-export function Stage31PartIIIA() {
+export function Stage31PartIIIA({ claim }: { claim: Claim }) {
+  const { caseRates, discountRates } = getSettings();
+  const { partII } = claim;
   return (
-    <Placeholder
-      owner="Xenix"
-      file="src/features/cf2/stage-3-1-part-iii-a.tsx"
-      todo={["Charges, computed co-pay and Send to Patient", "Built in the branch feat/cf2-part-iii"]}
+    <ChargesForm
+      claimId={claim.id}
+      version={claim.version}
+      status={claim.status}
+      saved={claim.partIIIA}
+      professionals={partII.professionals}
+      benefit={computeBenefit(caseRates, partII.firstCaseRate, partII.secondCaseRate)}
+      rates={discountRates}
+      reported={claim.correction?.parts ?? []}
     />
   );
 }

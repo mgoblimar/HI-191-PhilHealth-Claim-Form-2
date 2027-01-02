@@ -1,0 +1,679 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2280" height="1605" viewBox="0 0 2280 1605" font-family="Segoe UI, Arial, sans-serif">
+<rect width="2280" height="1605" fill="#ffffff"/>
+<text x="45" y="48" font-size="28" font-weight="700" fill="#0f172a">PhilHealth Claim Form 2 (CF2): Entity Relationship Diagram</text>
+<line x1="45" y1="66" x2="2235" y2="66" stroke="#14532d" stroke-width="2.5"/>
+<text x="45" y="90" font-size="14" fill="#64748b">Based on PHIC Claim Form 2 (Revised September 2018). Solid line = FK · Dashed line = REF (no DB FK) · 1 = one, 0..1 = zero or one, N = many.</text>
+<polyline points="952,145 952,114 1585,114 1585,145" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="952" cy="145" r="2.6" fill="#334155"/>
+<circle cx="1585" cy="145" r="2.6" fill="#334155"/>
+<polyline points="1320,224 1425,224" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="1320" cy="224" r="2.6" fill="#334155"/>
+<circle cx="1425" cy="224" r="2.6" fill="#334155"/>
+<polyline points="975,298 975,420" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="975" cy="298" r="2.6" fill="#334155"/>
+<circle cx="975" cy="420" r="2.6" fill="#334155"/>
+<polyline points="1180,316 1180,420" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="1180" cy="316" r="2.6" fill="#334155"/>
+<circle cx="1180" cy="420" r="2.6" fill="#334155"/>
+<polyline points="1425,286 1368,286 1368,434 1265,434" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1425" cy="286" r="2.6" fill="#334155"/>
+<circle cx="1265" cy="434" r="2.6" fill="#334155"/>
+<polyline points="1585,316 1585,370" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1585" cy="316" r="2.6" fill="#334155"/>
+<circle cx="1585" cy="370" r="2.6" fill="#334155"/>
+<polyline points="1425,474 1265,474" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="1425" cy="474" r="2.6" fill="#334155"/>
+<circle cx="1265" cy="474" r="2.6" fill="#334155"/>
+<polyline points="1745,224 1808,224 1808,1219 1745,1219" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1745" cy="224" r="2.6" fill="#334155"/>
+<circle cx="1745" cy="1219" r="2.6" fill="#334155"/>
+<polyline points="790,458 915,458" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="790" cy="458" r="2.6" fill="#334155"/>
+<circle cx="915" cy="458" r="2.6" fill="#334155"/>
+<polyline points="790,646 915,646" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="790" cy="646" r="2.6" fill="#334155"/>
+<circle cx="915" cy="646" r="2.6" fill="#334155"/>
+<polyline points="790,780 855,780 855,710 915,710" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="790" cy="780" r="2.6" fill="#334155"/>
+<circle cx="915" cy="710" r="2.6" fill="#334155"/>
+<polyline points="790,1233 898,1233 898,760 915,760" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="790" cy="1233" r="2.6" fill="#334155"/>
+<circle cx="915" cy="760" r="2.6" fill="#334155"/>
+<polyline points="360,646 465,646" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="360" cy="646" r="2.6" fill="#334155"/>
+<circle cx="465" cy="646" r="2.6" fill="#334155"/>
+<polyline points="360,912 465,912" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="360" cy="912" r="2.6" fill="#334155"/>
+<circle cx="465" cy="912" r="2.6" fill="#334155"/>
+<polyline points="360,968 465,968" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="360" cy="968" r="2.6" fill="#334155"/>
+<circle cx="465" cy="968" r="2.6" fill="#334155"/>
+<polyline points="1090,789 1090,940" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1090" cy="789" r="2.6" fill="#334155"/>
+<circle cx="1090" cy="940" r="2.6" fill="#334155"/>
+<polyline points="1090,1129 1090,1205" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="6,5"/>
+<circle cx="1090" cy="1129" r="2.6" fill="#334155"/>
+<circle cx="1090" cy="1205" r="2.6" fill="#334155"/>
+<polyline points="1265,608 1425,608" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1265" cy="608" r="2.6" fill="#334155"/>
+<circle cx="1425" cy="608" r="2.6" fill="#334155"/>
+<polyline points="1265,682 1356,682 1356,1219 1425,1219" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1265" cy="682" r="2.6" fill="#334155"/>
+<circle cx="1425" cy="1219" r="2.6" fill="#334155"/>
+<polyline points="1265,742 1316,742 1316,1484 1425,1484" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle cx="1265" cy="742" r="2.6" fill="#334155"/>
+<circle cx="1425" cy="1484" r="2.6" fill="#334155"/>
+<rect x="45" y="572" width="315" height="189" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="45" y="572" width="315" height="34" fill="#14532d"/>
+<text x="55" y="595" font-size="14.5" font-weight="700" fill="white">ClaimProcedures</text>
+<rect x="46" y="606" width="313" height="21" fill="#dcfce7"/>
+<text x="55" y="620" font-size="10.5" font-weight="600" fill="#0f172a">Part II, item 7</text>
+<line x1="45" y1="627" x2="360" y2="627" stroke="#14532d" stroke-width="1"/>
+<text x="53" y="640" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="107" y="640" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="352" y="640" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="53" y="658" font-size="9.5" font-weight="700" fill="#b91c1c">FK</text>
+<text x="107" y="658" font-size="11.5" font-weight="700" fill="#0f172a">diagnosisId</text>
+<text x="352" y="658" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="107" y="676" font-size="11.5" font-weight="400" fill="#0f172a">lineNo</text>
+<text x="352" y="676" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="107" y="694" font-size="11.5" font-weight="400" fill="#0f172a">description</text>
+<text x="352" y="694" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="107" y="712" font-size="11.5" font-weight="400" fill="#0f172a">rvsCode</text>
+<text x="352" y="712" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="107" y="730" font-size="11.5" font-weight="400" fill="#0f172a">procedureDate</text>
+<text x="352" y="730" font-size="10.5" text-anchor="end" fill="#64748b">date</text>
+<text x="107" y="748" font-size="11.5" font-weight="400" fill="#0f172a">laterality</text>
+<text x="352" y="748" font-size="10.5" text-anchor="end" fill="#64748b">Laterality</text>
+<rect x="45" y="855" width="315" height="153" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="45" y="855" width="315" height="34" fill="#14532d"/>
+<text x="55" y="878" font-size="14.5" font-weight="700" fill="white">CaseRates</text>
+<rect x="46" y="889" width="313" height="21" fill="#dcfce7"/>
+<text x="55" y="903" font-size="10.5" font-weight="600" fill="#0f172a">Lookup · cf2</text>
+<line x1="45" y1="910" x2="360" y2="910" stroke="#14532d" stroke-width="1"/>
+<text x="53" y="923" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="107" y="923" font-size="11.5" font-weight="700" fill="#0f172a">code</text>
+<text x="352" y="923" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="107" y="941" font-size="11.5" font-weight="400" fill="#0f172a">description</text>
+<text x="352" y="941" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="107" y="959" font-size="11.5" font-weight="400" fill="#0f172a">kind</text>
+<text x="352" y="959" font-size="10.5" text-anchor="end" fill="#64748b">CaseRateKind</text>
+<text x="107" y="977" font-size="11.5" font-weight="400" fill="#0f172a">hciAmount</text>
+<text x="352" y="977" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="107" y="995" font-size="11.5" font-weight="400" fill="#0f172a">pfAmount</text>
+<text x="352" y="995" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<rect x="465" y="135" width="325" height="405" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="465" y="135" width="325" height="34" fill="#14532d"/>
+<text x="475" y="158" font-size="14.5" font-weight="700" fill="white">ConfinementDetails</text>
+<rect x="466" y="169" width="323" height="21" fill="#dcfce7"/>
+<text x="475" y="183" font-size="10.5" font-weight="600" fill="#0f172a">Part II, items 2–6</text>
+<line x1="465" y1="190" x2="790" y2="190" stroke="#14532d" stroke-width="1"/>
+<text x="473" y="203" font-size="9.5" font-weight="700" fill="#b91c1c">PK,FK</text>
+<text x="527" y="203" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="782" y="203" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="527" y="221" font-size="11.5" font-weight="400" fill="#0f172a">isReferred</text>
+<text x="782" y="221" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="239" font-size="11.5" font-weight="400" fill="#0f172a">referringHciName</text>
+<text x="782" y="239" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="257" font-size="11.5" font-weight="400" fill="#0f172a">referringHciStreet</text>
+<text x="782" y="257" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="275" font-size="11.5" font-weight="400" fill="#0f172a">referringHciCity</text>
+<text x="782" y="275" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="293" font-size="11.5" font-weight="400" fill="#0f172a">referringHciProvince</text>
+<text x="782" y="293" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="311" font-size="11.5" font-weight="400" fill="#0f172a">referringHciZip</text>
+<text x="782" y="311" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="329" font-size="11.5" font-weight="400" fill="#0f172a">admittedAt</text>
+<text x="782" y="329" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="527" y="347" font-size="11.5" font-weight="400" fill="#0f172a">dischargedAt</text>
+<text x="782" y="347" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="527" y="365" font-size="11.5" font-weight="400" fill="#0f172a">disposition</text>
+<text x="782" y="365" font-size="10.5" text-anchor="end" fill="#64748b">Disposition</text>
+<text x="527" y="383" font-size="11.5" font-weight="400" fill="#0f172a">expiredAt</text>
+<text x="782" y="383" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="527" y="401" font-size="11.5" font-weight="400" fill="#0f172a">transferHciName</text>
+<text x="782" y="401" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="419" font-size="11.5" font-weight="400" fill="#0f172a">transferHciStreet</text>
+<text x="782" y="419" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="437" font-size="11.5" font-weight="400" fill="#0f172a">transferHciCity</text>
+<text x="782" y="437" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="455" font-size="11.5" font-weight="400" fill="#0f172a">transferHciProvince</text>
+<text x="782" y="455" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="473" font-size="11.5" font-weight="400" fill="#0f172a">transferHciZip</text>
+<text x="782" y="473" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="491" font-size="11.5" font-weight="400" fill="#0f172a">transferReason</text>
+<text x="782" y="491" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="509" font-size="11.5" font-weight="400" fill="#0f172a">accommodation</text>
+<text x="782" y="509" font-size="10.5" text-anchor="end" fill="#64748b">Accommodation</text>
+<text x="527" y="527" font-size="11.5" font-weight="400" fill="#0f172a">admissionDiagnosis</text>
+<text x="782" y="527" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="465" y="572" width="325" height="153" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="465" y="572" width="325" height="34" fill="#14532d"/>
+<text x="475" y="595" font-size="14.5" font-weight="700" fill="white">ClaimDiagnoses</text>
+<rect x="466" y="606" width="323" height="21" fill="#dcfce7"/>
+<text x="475" y="620" font-size="10.5" font-weight="600" fill="#0f172a">Part II, item 7</text>
+<line x1="465" y1="627" x2="790" y2="627" stroke="#14532d" stroke-width="1"/>
+<text x="473" y="640" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="527" y="640" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="782" y="640" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="473" y="658" font-size="9.5" font-weight="700" fill="#b91c1c">FK</text>
+<text x="527" y="658" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="782" y="658" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="527" y="676" font-size="11.5" font-weight="400" fill="#0f172a">lineNo</text>
+<text x="782" y="676" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="527" y="694" font-size="11.5" font-weight="400" fill="#0f172a">description</text>
+<text x="782" y="694" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="712" font-size="11.5" font-weight="400" fill="#0f172a">icd10Code</text>
+<text x="782" y="712" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="465" y="755" width="325" height="387" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="465" y="755" width="325" height="34" fill="#14532d"/>
+<text x="475" y="778" font-size="14.5" font-weight="700" fill="white">SpecialConsiderations</text>
+<rect x="466" y="789" width="323" height="21" fill="#dcfce7"/>
+<text x="475" y="803" font-size="10.5" font-weight="600" fill="#0f172a">Part II, items 8–9</text>
+<line x1="465" y1="810" x2="790" y2="810" stroke="#14532d" stroke-width="1"/>
+<text x="473" y="823" font-size="9.5" font-weight="700" fill="#b91c1c">PK,FK</text>
+<text x="527" y="823" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="782" y="823" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="527" y="841" font-size="11.5" font-weight="400" fill="#0f172a">repetitiveProcedures</text>
+<text x="782" y="841" font-size="10.5" text-anchor="end" fill="#64748b">text[]</text>
+<text x="527" y="859" font-size="11.5" font-weight="400" fill="#0f172a">zBenefitCode</text>
+<text x="782" y="859" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="877" font-size="11.5" font-weight="400" fill="#0f172a">hasMcpPackage</text>
+<text x="782" y="877" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="895" font-size="11.5" font-weight="400" fill="#0f172a">hasTbDotsPackage</text>
+<text x="782" y="895" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="913" font-size="11.5" font-weight="400" fill="#0f172a">tbDotsPhase</text>
+<text x="782" y="913" font-size="10.5" text-anchor="end" fill="#64748b">TbDotsPhase</text>
+<text x="527" y="931" font-size="11.5" font-weight="400" fill="#0f172a">hasAnimalBitePackage</text>
+<text x="782" y="931" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="949" font-size="11.5" font-weight="400" fill="#0f172a">animalBiteOthers</text>
+<text x="782" y="949" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="967" font-size="11.5" font-weight="400" fill="#0f172a">hasNewbornPackage</text>
+<text x="782" y="967" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="985" font-size="11.5" font-weight="400" fill="#0f172a">essentialNewbornCare</text>
+<text x="782" y="985" font-size="10.5" text-anchor="end" fill="#64748b">text[]</text>
+<text x="527" y="1003" font-size="11.5" font-weight="400" fill="#0f172a">newbornHearingTest</text>
+<text x="782" y="1003" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="1021" font-size="11.5" font-weight="400" fill="#0f172a">newbornScreeningTest</text>
+<text x="782" y="1021" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="1039" font-size="11.5" font-weight="400" fill="#0f172a">newbornScreeningNo</text>
+<text x="782" y="1039" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="1057" font-size="11.5" font-weight="400" fill="#0f172a">hasHivPackage</text>
+<text x="782" y="1057" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="527" y="1075" font-size="11.5" font-weight="400" fill="#0f172a">hivLaboratoryNo</text>
+<text x="782" y="1075" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="527" y="1093" font-size="11.5" font-weight="400" fill="#0f172a">hivNotes</text>
+<text x="782" y="1093" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="473" y="1111" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="527" y="1111" font-size="11.5" font-weight="700" fill="#0f172a">firstCaseRate</text>
+<text x="782" y="1111" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="473" y="1129" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="527" y="1129" font-size="11.5" font-weight="700" fill="#0f172a">secondCaseRate</text>
+<text x="782" y="1129" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="465" y="1158" width="325" height="171" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="465" y="1158" width="325" height="34" fill="#14532d"/>
+<text x="475" y="1181" font-size="14.5" font-weight="700" fill="white">ClaimServiceDates</text>
+<rect x="466" y="1192" width="323" height="21" fill="#dcfce7"/>
+<text x="475" y="1206" font-size="10.5" font-weight="600" fill="#0f172a">Part II, item 8</text>
+<line x1="465" y1="1213" x2="790" y2="1213" stroke="#14532d" stroke-width="1"/>
+<text x="473" y="1226" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="527" y="1226" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="782" y="1226" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="473" y="1244" font-size="9.5" font-weight="700" fill="#b91c1c">FK</text>
+<text x="527" y="1244" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="782" y="1244" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="527" y="1262" font-size="11.5" font-weight="400" fill="#0f172a">serviceType</text>
+<text x="782" y="1262" font-size="10.5" text-anchor="end" fill="#64748b">ServiceType</text>
+<text x="527" y="1280" font-size="11.5" font-weight="400" fill="#0f172a">lineNo</text>
+<text x="782" y="1280" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="527" y="1298" font-size="11.5" font-weight="400" fill="#0f172a">serviceDate</text>
+<text x="782" y="1298" font-size="10.5" text-anchor="end" fill="#64748b">date</text>
+<text x="527" y="1316" font-size="11.5" font-weight="400" fill="#0f172a">cycleNo</text>
+<text x="782" y="1316" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="835" y="145" width="235" height="153" fill="white" stroke="#8a5a00" stroke-width="1.6"/>
+<rect x="835" y="145" width="235" height="34" fill="#8a5a00"/>
+<text x="845" y="168" font-size="14.5" font-weight="700" fill="white">PhilHealthMember</text>
+<rect x="836" y="179" width="233" height="21" fill="#fef3c7"/>
+<text x="845" y="193" font-size="10.5" font-weight="600" fill="#0f172a">Shared · Read only</text>
+<line x1="835" y1="200" x2="1070" y2="200" stroke="#8a5a00" stroke-width="1"/>
+<text x="843" y="213" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="897" y="213" font-size="11.5" font-weight="700" fill="#0f172a">pin</text>
+<text x="1062" y="213" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="897" y="231" font-size="11.5" font-weight="400" fill="#0f172a">lastName</text>
+<text x="1062" y="231" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="897" y="249" font-size="11.5" font-weight="400" fill="#0f172a">firstName</text>
+<text x="1062" y="249" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="897" y="267" font-size="11.5" font-weight="400" fill="#0f172a">nameExtension</text>
+<text x="1062" y="267" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="897" y="285" font-size="11.5" font-weight="400" fill="#0f172a">middleName</text>
+<text x="1062" y="285" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="1100" y="145" width="220" height="171" fill="white" stroke="#8a5a00" stroke-width="1.6"/>
+<rect x="1100" y="145" width="220" height="34" fill="#8a5a00"/>
+<text x="1110" y="168" font-size="14.5" font-weight="700" fill="white">HealthFacility</text>
+<rect x="1101" y="179" width="218" height="21" fill="#fef3c7"/>
+<text x="1110" y="193" font-size="10.5" font-weight="600" fill="#0f172a">Shared · Read only</text>
+<line x1="1100" y1="200" x2="1320" y2="200" stroke="#8a5a00" stroke-width="1"/>
+<text x="1108" y="213" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="1162" y="213" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1312" y="213" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1108" y="231" font-size="9.5" font-weight="700" fill="#b91c1c">UK</text>
+<text x="1162" y="231" font-size="11.5" font-weight="700" fill="#0f172a">pan</text>
+<text x="1312" y="231" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1162" y="249" font-size="11.5" font-weight="400" fill="#0f172a">name</text>
+<text x="1312" y="249" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1162" y="267" font-size="11.5" font-weight="400" fill="#0f172a">street</text>
+<text x="1312" y="267" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1162" y="285" font-size="11.5" font-weight="400" fill="#0f172a">city</text>
+<text x="1312" y="285" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1162" y="303" font-size="11.5" font-weight="400" fill="#0f172a">province</text>
+<text x="1312" y="303" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="915" y="420" width="350" height="369" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="915" y="420" width="350" height="34" fill="#14532d"/>
+<text x="925" y="443" font-size="14.5" font-weight="700" fill="white">ClaimForm2</text>
+<rect x="916" y="454" width="348" height="21" fill="#dcfce7"/>
+<text x="925" y="468" font-size="10.5" font-weight="600" fill="#0f172a">Part I &amp; Core record</text>
+<line x1="915" y1="475" x2="1265" y2="475" stroke="#14532d" stroke-width="1"/>
+<text x="923" y="488" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="977" y="488" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1257" y="488" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="923" y="506" font-size="9.5" font-weight="700" fill="#b91c1c">UK</text>
+<text x="977" y="506" font-size="11.5" font-weight="700" fill="#0f172a">seriesNo</text>
+<text x="1257" y="506" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="923" y="524" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="977" y="524" font-size="11.5" font-weight="700" fill="#0f172a">facilityId</text>
+<text x="1257" y="524" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="923" y="542" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="977" y="542" font-size="11.5" font-weight="700" fill="#0f172a">memberId</text>
+<text x="1257" y="542" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="923" y="560" font-size="9.5" font-weight="700" fill="#b91c1c">FK</text>
+<text x="977" y="560" font-size="11.5" font-weight="700" fill="#0f172a">createdByUserId</text>
+<text x="1257" y="560" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="977" y="578" font-size="11.5" font-weight="400" fill="#0f172a">status</text>
+<text x="1257" y="578" font-size="10.5" text-anchor="end" fill="#64748b">ClaimStatus</text>
+<text x="977" y="596" font-size="11.5" font-weight="400" fill="#0f172a">version</text>
+<text x="1257" y="596" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="977" y="614" font-size="11.5" font-weight="400" fill="#0f172a">createdAt</text>
+<text x="1257" y="614" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="977" y="632" font-size="11.5" font-weight="400" fill="#0f172a">updatedAt</text>
+<text x="1257" y="632" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="977" y="650" font-size="11.5" font-weight="400" fill="#0f172a">sentAt</text>
+<text x="1257" y="650" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="977" y="668" font-size="11.5" font-weight="400" fill="#0f172a">approvedAt</text>
+<text x="1257" y="668" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="977" y="686" font-size="11.5" font-weight="400" fill="#0f172a">submittedAt</text>
+<text x="1257" y="686" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="977" y="704" font-size="11.5" font-weight="400" fill="#0f172a">correctionParts</text>
+<text x="1257" y="704" font-size="10.5" text-anchor="end" fill="#64748b">text[]</text>
+<text x="977" y="722" font-size="11.5" font-weight="400" fill="#0f172a">correctionNote</text>
+<text x="1257" y="722" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="977" y="740" font-size="11.5" font-weight="400" fill="#0f172a">correctionReportedAt</text>
+<text x="1257" y="740" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<text x="977" y="758" font-size="11.5" font-weight="400" fill="#0f172a">patientNotice</text>
+<text x="1257" y="758" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="977" y="776" font-size="11.5" font-weight="400" fill="#0f172a">patientNoticeAt</text>
+<text x="1257" y="776" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<rect x="915" y="940" width="350" height="189" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="915" y="940" width="350" height="34" fill="#14532d"/>
+<text x="925" y="963" font-size="14.5" font-weight="700" fill="white">ClaimProfessionals</text>
+<rect x="916" y="974" width="348" height="21" fill="#dcfce7"/>
+<text x="925" y="988" font-size="10.5" font-weight="600" fill="#0f172a">Part II, item 10</text>
+<line x1="915" y1="995" x2="1265" y2="995" stroke="#14532d" stroke-width="1"/>
+<text x="923" y="1008" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="977" y="1008" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1257" y="1008" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="923" y="1026" font-size="9.5" font-weight="700" fill="#b91c1c">FK</text>
+<text x="977" y="1026" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="1257" y="1026" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="923" y="1044" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="977" y="1044" font-size="11.5" font-weight="700" fill="#0f172a">accreditationNo</text>
+<text x="1257" y="1044" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="977" y="1062" font-size="11.5" font-weight="400" fill="#0f172a">printedName</text>
+<text x="1257" y="1062" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="977" y="1080" font-size="11.5" font-weight="400" fill="#0f172a">signaturePath</text>
+<text x="1257" y="1080" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="977" y="1098" font-size="11.5" font-weight="400" fill="#0f172a">dateSigned</text>
+<text x="1257" y="1098" font-size="10.5" text-anchor="end" fill="#64748b">date</text>
+<text x="977" y="1116" font-size="11.5" font-weight="400" fill="#0f172a">coPay</text>
+<text x="1257" y="1116" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<rect x="915" y="1205" width="350" height="99" fill="white" stroke="#8a5a00" stroke-width="1.6"/>
+<rect x="915" y="1205" width="350" height="34" fill="#8a5a00"/>
+<text x="925" y="1228" font-size="14.5" font-weight="700" fill="white">HealthcareProfessional</text>
+<rect x="916" y="1239" width="348" height="21" fill="#fef3c7"/>
+<text x="925" y="1253" font-size="10.5" font-weight="600" fill="#0f172a">Shared · Read only</text>
+<line x1="915" y1="1260" x2="1265" y2="1260" stroke="#8a5a00" stroke-width="1"/>
+<text x="923" y="1273" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="977" y="1273" font-size="11.5" font-weight="700" fill="#0f172a">accreditationNo</text>
+<text x="1257" y="1273" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="977" y="1291" font-size="11.5" font-weight="400" fill="#0f172a">name</text>
+<text x="1257" y="1291" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="1425" y="145" width="320" height="171" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="1425" y="145" width="320" height="34" fill="#14532d"/>
+<text x="1435" y="168" font-size="14.5" font-weight="700" fill="white">Users</text>
+<rect x="1426" y="179" width="318" height="21" fill="#dcfce7"/>
+<text x="1435" y="193" font-size="10.5" font-weight="600" fill="#0f172a">Auth · cf2</text>
+<line x1="1425" y1="200" x2="1745" y2="200" stroke="#14532d" stroke-width="1"/>
+<text x="1433" y="213" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="1487" y="213" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1737" y="213" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1433" y="231" font-size="9.5" font-weight="700" fill="#b91c1c">UK</text>
+<text x="1487" y="231" font-size="11.5" font-weight="700" fill="#0f172a">authId</text>
+<text x="1737" y="231" font-size="10.5" text-anchor="end" fill="#64748b">uuid</text>
+<text x="1487" y="249" font-size="11.5" font-weight="400" fill="#0f172a">name</text>
+<text x="1737" y="249" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="267" font-size="11.5" font-weight="400" fill="#0f172a">role</text>
+<text x="1737" y="267" font-size="10.5" text-anchor="end" fill="#64748b">Role</text>
+<text x="1433" y="285" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="1487" y="285" font-size="11.5" font-weight="700" fill="#0f172a">facilityId</text>
+<text x="1737" y="285" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1433" y="303" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="1487" y="303" font-size="11.5" font-weight="700" fill="#0f172a">memberId</text>
+<text x="1737" y="303" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<rect x="1425" y="370" width="320" height="171" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="1425" y="370" width="320" height="34" fill="#14532d"/>
+<text x="1435" y="393" font-size="14.5" font-weight="700" fill="white">AuditLogs</text>
+<rect x="1426" y="404" width="318" height="21" fill="#dcfce7"/>
+<text x="1435" y="418" font-size="10.5" font-weight="600" fill="#0f172a">Audit trail · cf2</text>
+<line x1="1425" y1="425" x2="1745" y2="425" stroke="#14532d" stroke-width="1"/>
+<text x="1433" y="438" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="1487" y="438" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="1737" y="438" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1433" y="456" font-size="9.5" font-weight="700" fill="#b91c1c">REF</text>
+<text x="1487" y="456" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="1737" y="456" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1433" y="474" font-size="9.5" font-weight="700" fill="#b91c1c">FK</text>
+<text x="1487" y="474" font-size="11.5" font-weight="700" fill="#0f172a">userId</text>
+<text x="1737" y="474" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1487" y="492" font-size="11.5" font-weight="400" fill="#0f172a">action</text>
+<text x="1737" y="492" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="510" font-size="11.5" font-weight="400" fill="#0f172a">role</text>
+<text x="1737" y="510" font-size="10.5" text-anchor="end" fill="#64748b">Role</text>
+<text x="1487" y="528" font-size="11.5" font-weight="400" fill="#0f172a">at</text>
+<text x="1737" y="528" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<rect x="1425" y="566" width="320" height="459" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="1425" y="566" width="320" height="34" fill="#14532d"/>
+<text x="1435" y="589" font-size="14.5" font-weight="700" fill="white">ClaimCharges</text>
+<rect x="1426" y="600" width="318" height="21" fill="#dcfce7"/>
+<text x="1435" y="614" font-size="10.5" font-weight="600" fill="#0f172a">Part III-A</text>
+<line x1="1425" y1="621" x2="1745" y2="621" stroke="#14532d" stroke-width="1"/>
+<text x="1433" y="634" font-size="9.5" font-weight="700" fill="#b91c1c">PK,FK</text>
+<text x="1487" y="634" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="1737" y="634" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1487" y="652" font-size="11.5" font-weight="400" fill="#0f172a">hciBreakdown</text>
+<text x="1737" y="652" font-size="10.5" text-anchor="end" fill="#64748b">json</text>
+<text x="1487" y="670" font-size="11.5" font-weight="400" fill="#0f172a">hciActualCharges</text>
+<text x="1737" y="670" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="688" font-size="11.5" font-weight="400" fill="#0f172a">hciDiscountType</text>
+<text x="1737" y="688" font-size="10.5" text-anchor="end" fill="#64748b">DiscountType</text>
+<text x="1487" y="706" font-size="11.5" font-weight="400" fill="#0f172a">hciDiscountAmount</text>
+<text x="1737" y="706" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="724" font-size="11.5" font-weight="400" fill="#0f172a">hciBenefitAmount</text>
+<text x="1737" y="724" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="742" font-size="11.5" font-weight="400" fill="#0f172a">hciCoPay</text>
+<text x="1737" y="742" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="760" font-size="11.5" font-weight="400" fill="#0f172a">hciPaidByMember</text>
+<text x="1737" y="760" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="1487" y="778" font-size="11.5" font-weight="400" fill="#0f172a">hciPaidByHmo</text>
+<text x="1737" y="778" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="1487" y="796" font-size="11.5" font-weight="400" fill="#0f172a">hciPaidByOthers</text>
+<text x="1737" y="796" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="814" font-size="11.5" font-weight="400" fill="#0f172a">pfLines</text>
+<text x="1737" y="814" font-size="10.5" text-anchor="end" fill="#64748b">json</text>
+<text x="1487" y="832" font-size="11.5" font-weight="400" fill="#0f172a">pfActualCharges</text>
+<text x="1737" y="832" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="850" font-size="11.5" font-weight="400" fill="#0f172a">pfDiscountType</text>
+<text x="1737" y="850" font-size="10.5" text-anchor="end" fill="#64748b">DiscountType</text>
+<text x="1487" y="868" font-size="11.5" font-weight="400" fill="#0f172a">pfDiscountAmount</text>
+<text x="1737" y="868" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="886" font-size="11.5" font-weight="400" fill="#0f172a">pfBenefitAmount</text>
+<text x="1737" y="886" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="904" font-size="11.5" font-weight="400" fill="#0f172a">pfCoPay</text>
+<text x="1737" y="904" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="922" font-size="11.5" font-weight="400" fill="#0f172a">pfPaidByMember</text>
+<text x="1737" y="922" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="1487" y="940" font-size="11.5" font-weight="400" fill="#0f172a">pfPaidByHmo</text>
+<text x="1737" y="940" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="1487" y="958" font-size="11.5" font-weight="400" fill="#0f172a">pfPaidByOthers</text>
+<text x="1737" y="958" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="976" font-size="11.5" font-weight="400" fill="#0f172a">drugsSuppliesOutside</text>
+<text x="1737" y="976" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="994" font-size="11.5" font-weight="400" fill="#0f172a">diagnosticsOutside</text>
+<text x="1737" y="994" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1487" y="1012" font-size="11.5" font-weight="400" fill="#0f172a">partIIIOption</text>
+<text x="1737" y="1012" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<rect x="1425" y="1054" width="320" height="333" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="1425" y="1054" width="320" height="34" fill="#14532d"/>
+<text x="1435" y="1077" font-size="14.5" font-weight="700" fill="white">MemberConsent</text>
+<rect x="1426" y="1088" width="318" height="21" fill="#dcfce7"/>
+<text x="1435" y="1102" font-size="10.5" font-weight="600" fill="#0f172a">Part III-B</text>
+<line x1="1425" y1="1109" x2="1745" y2="1109" stroke="#14532d" stroke-width="1"/>
+<text x="1433" y="1122" font-size="9.5" font-weight="700" fill="#b91c1c">PK,FK</text>
+<text x="1487" y="1122" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="1737" y="1122" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1433" y="1140" font-size="9.5" font-weight="700" fill="#b91c1c">FK</text>
+<text x="1487" y="1140" font-size="11.5" font-weight="700" fill="#0f172a">signedByUserId</text>
+<text x="1737" y="1140" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1487" y="1158" font-size="11.5" font-weight="400" fill="#0f172a">signerType</text>
+<text x="1737" y="1158" font-size="10.5" text-anchor="end" fill="#64748b">SignerType</text>
+<text x="1487" y="1176" font-size="11.5" font-weight="400" fill="#0f172a">signerPrintedName</text>
+<text x="1737" y="1176" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1194" font-size="11.5" font-weight="400" fill="#0f172a">signatureStyle</text>
+<text x="1737" y="1194" font-size="10.5" text-anchor="end" fill="#64748b">SignatureStyle</text>
+<text x="1487" y="1212" font-size="11.5" font-weight="400" fill="#0f172a">signatureImagePath</text>
+<text x="1737" y="1212" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1230" font-size="11.5" font-weight="400" fill="#0f172a">thumbmarkUsed</text>
+<text x="1737" y="1230" font-size="10.5" text-anchor="end" fill="#64748b">boolean</text>
+<text x="1487" y="1248" font-size="11.5" font-weight="400" fill="#0f172a">assistingHciRep</text>
+<text x="1737" y="1248" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1266" font-size="11.5" font-weight="400" fill="#0f172a">repRelationship</text>
+<text x="1737" y="1266" font-size="10.5" text-anchor="end" fill="#64748b">Relationship</text>
+<text x="1487" y="1284" font-size="11.5" font-weight="400" fill="#0f172a">repRelationshipOther</text>
+<text x="1737" y="1284" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1302" font-size="11.5" font-weight="400" fill="#0f172a">repReason</text>
+<text x="1737" y="1302" font-size="10.5" text-anchor="end" fill="#64748b">SignReason</text>
+<text x="1487" y="1320" font-size="11.5" font-weight="400" fill="#0f172a">repReasonOther</text>
+<text x="1737" y="1320" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1338" font-size="11.5" font-weight="400" fill="#0f172a">signingMethod</text>
+<text x="1737" y="1338" font-size="10.5" text-anchor="end" fill="#64748b">SigningMethod</text>
+<text x="1487" y="1356" font-size="11.5" font-weight="400" fill="#0f172a">consentScanPath</text>
+<text x="1737" y="1356" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1374" font-size="11.5" font-weight="400" fill="#0f172a">signedAt</text>
+<text x="1737" y="1374" font-size="10.5" text-anchor="end" fill="#64748b">timestamp</text>
+<rect x="1425" y="1418" width="320" height="135" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="1425" y="1418" width="320" height="34" fill="#14532d"/>
+<text x="1435" y="1441" font-size="14.5" font-weight="700" fill="white">HciCertification</text>
+<rect x="1426" y="1452" width="318" height="21" fill="#dcfce7"/>
+<text x="1435" y="1466" font-size="10.5" font-weight="600" fill="#0f172a">Part IV</text>
+<line x1="1425" y1="1473" x2="1745" y2="1473" stroke="#14532d" stroke-width="1"/>
+<text x="1433" y="1486" font-size="9.5" font-weight="700" fill="#b91c1c">PK,FK</text>
+<text x="1487" y="1486" font-size="11.5" font-weight="700" fill="#0f172a">claimId</text>
+<text x="1737" y="1486" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1487" y="1504" font-size="11.5" font-weight="400" fill="#0f172a">hciRepName</text>
+<text x="1737" y="1504" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1522" font-size="11.5" font-weight="400" fill="#0f172a">hciRepDesignation</text>
+<text x="1737" y="1522" font-size="10.5" text-anchor="end" fill="#64748b">text</text>
+<text x="1487" y="1540" font-size="11.5" font-weight="400" fill="#0f172a">hciRepDateSigned</text>
+<text x="1737" y="1540" font-size="10.5" text-anchor="end" fill="#64748b">date</text>
+<rect x="1880" y="545" width="355" height="153" fill="white" stroke="#14532d" stroke-width="1.6"/>
+<rect x="1880" y="545" width="355" height="34" fill="#14532d"/>
+<text x="1890" y="568" font-size="14.5" font-weight="700" fill="white">Settings</text>
+<rect x="1881" y="579" width="353" height="21" fill="#dcfce7"/>
+<text x="1890" y="593" font-size="10.5" font-weight="600" fill="#0f172a">Config · Singleton</text>
+<line x1="1880" y1="600" x2="2235" y2="600" stroke="#14532d" stroke-width="1"/>
+<text x="1888" y="613" font-size="9.5" font-weight="700" fill="#b91c1c">PK</text>
+<text x="1942" y="613" font-size="11.5" font-weight="700" fill="#0f172a">id</text>
+<text x="2227" y="613" font-size="10.5" text-anchor="end" fill="#64748b">int</text>
+<text x="1942" y="631" font-size="11.5" font-weight="400" fill="#0f172a">seniorDiscountRate</text>
+<text x="2227" y="631" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1942" y="649" font-size="11.5" font-weight="400" fill="#0f172a">pwdDiscountRate</text>
+<text x="2227" y="649" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1942" y="667" font-size="11.5" font-weight="400" fill="#0f172a">personalDiscountRate</text>
+<text x="2227" y="667" font-size="10.5" text-anchor="end" fill="#64748b">decimal</text>
+<text x="1942" y="685" font-size="11.5" font-weight="400" fill="#0f172a">signatureStyle</text>
+<text x="2227" y="685" font-size="10.5" text-anchor="end" fill="#64748b">SignatureStyle</text>
+<rect x="1880" y="145" width="355" height="310" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<rect x="1880" y="145" width="355" height="32" fill="#0f172a"/>
+<text x="1892" y="166" font-size="14" font-weight="700" fill="white">Legend</text>
+<rect x="1892" y="187" width="20" height="14" fill="#8a5a00"/>
+<text x="1920" y="198" font-size="11.5" fill="#0f172a">Shared table (other group, read only)</text>
+<rect x="1892" y="213" width="20" height="14" fill="#14532d"/>
+<text x="1920" y="224" font-size="11.5" fill="#0f172a">Already in prisma/schema.prisma</text>
+<line x1="1892" y1="249" x2="2223" y2="249" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1892" y="269" font-size="11" font-weight="700" fill="#b91c1c">PK</text>
+<text x="1948" y="269" font-size="11" fill="#0f172a">Primary key</text>
+<text x="1892" y="291" font-size="11" font-weight="700" fill="#b91c1c">FK</text>
+<text x="1948" y="291" font-size="11" fill="#0f172a">Database foreign key (same schema)</text>
+<text x="1892" y="313" font-size="11" font-weight="700" fill="#b91c1c">PK,FK</text>
+<text x="1948" y="313" font-size="11" fill="#0f172a">1:0..1 shared key with ClaimForm2.id</text>
+<text x="1892" y="335" font-size="11" font-weight="700" fill="#b91c1c">UK</text>
+<text x="1948" y="335" font-size="11" fill="#0f172a">Unique constraint</text>
+<text x="1892" y="357" font-size="11" font-weight="700" fill="#b91c1c">REF</text>
+<text x="1948" y="357" font-size="11" fill="#0f172a">Logical link (no DB foreign key)</text>
+<line x1="1892" y1="379" x2="2223" y2="379" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="1892" y1="395" x2="1934" y2="395" stroke="#334155" stroke-width="1.8"/>
+<text x="1948" y="399" font-size="11" fill="#0f172a">Foreign key relationship (enforced)</text>
+<line x1="1892" y1="417" x2="1934" y2="417" stroke="#334155" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="1948" y="421" font-size="11" fill="#0f172a">REF relationship (no DB FK)</text>
+<text x="1892" y="443" font-size="11" font-weight="700" fill="#0f172a">1 · 0..1 · N</text>
+<text x="1964" y="443" font-size="11" fill="#0f172a">One · Optional one · Many</text>
+<rect x="1880" y="740" width="355" height="290" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<rect x="1880" y="740" width="355" height="32" fill="#14532d"/>
+<text x="1892" y="761" font-size="13.5" font-weight="700" fill="white">Paper CF2 Section Guide</text>
+<text x="1892" y="792" font-size="11" font-weight="700" fill="#14532d">Part I</text>
+<text x="1982" y="792" font-size="11" fill="#0f172a">ClaimForm2, Facility, Member</text>
+<text x="1892" y="817" font-size="11" font-weight="700" fill="#14532d">Part II · 2–6</text>
+<text x="1982" y="817" font-size="11" fill="#0f172a">ConfinementDetails (1:0..1)</text>
+<text x="1892" y="842" font-size="11" font-weight="700" fill="#14532d">Part II · 7</text>
+<text x="1982" y="842" font-size="11" fill="#0f172a">ClaimDiagnoses → ClaimProcedures</text>
+<text x="1892" y="867" font-size="11" font-weight="700" fill="#14532d">Part II · 8</text>
+<text x="1982" y="867" font-size="11" fill="#0f172a">ClaimServiceDates (1:N)</text>
+<text x="1892" y="892" font-size="11" font-weight="700" fill="#14532d">Part II · 8–9</text>
+<text x="1982" y="892" font-size="11" fill="#0f172a">SpecialConsiderations → CaseRates</text>
+<text x="1892" y="917" font-size="11" font-weight="700" fill="#14532d">Part II · 10</text>
+<text x="1982" y="917" font-size="11" fill="#0f172a">ClaimProfessionals → HealthcareProf.</text>
+<text x="1892" y="942" font-size="11" font-weight="700" fill="#14532d">Part III-A</text>
+<text x="1982" y="942" font-size="11" fill="#0f172a">ClaimCharges (1:0..1)</text>
+<text x="1892" y="967" font-size="11" font-weight="700" fill="#14532d">Part III-B</text>
+<text x="1982" y="967" font-size="11" fill="#0f172a">MemberConsent (1:0..1)</text>
+<text x="1892" y="992" font-size="11" font-weight="700" fill="#14532d">Part IV</text>
+<text x="1982" y="992" font-size="11" fill="#0f172a">HciCertification (1:0..1)</text>
+<rect x="913.0" y="120" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="930" y="131" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">0..1</text>
+<rect x="1593.0" y="120" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1610" y="131" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">0..1</text>
+<rect x="1230.0" y="99" width="76.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1268" y="110" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">signs in as</text>
+<rect x="1330.0" y="204" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1332" y="215" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">0..1</text>
+<rect x="1401.0" y="204" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1413" y="215" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="1346.0" y="231" width="52.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1372" y="242" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">employs</text>
+<rect x="951.0" y="304" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="963" y="315" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="951.0" y="394" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="963" y="405" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="876.0" y="349" width="88.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="920" y="360" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">is patient in</text>
+<rect x="1156.0" y="322" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1168" y="333" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="1156.0" y="394" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1168" y="405" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="1131.0" y="349" width="40.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1151" y="360" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">files</text>
+<rect x="1401.0" y="266" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1413" y="277" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="1275.0" y="414" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1277" y="425" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">N</text>
+<rect x="1292.0" y="410" width="52.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1318" y="421" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">creates</text>
+<rect x="1562.0" y="316" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1569" y="327" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">1</text>
+<rect x="1562.0" y="346" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1569" y="357" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">N</text>
+<rect x="1601.0" y="333" width="58.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1630" y="344" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">performs</text>
+<rect x="1401.0" y="454" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1413" y="465" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="1275.0" y="454" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1277" y="465" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">0..1</text>
+<rect x="1304.0" y="483" width="82.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1345" y="494" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">is logged in</text>
+<rect x="1755.0" y="204" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1757" y="215" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">1</text>
+<rect x="1755.0" y="1199" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1757" y="1210" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">N</text>
+<rect x="1758.0" y="776" width="100.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1808" y="787" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">records consent</text>
+<rect x="800.0" y="438" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="802" y="449" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">0..1</text>
+<rect x="891.0" y="438" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="903" y="449" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="814.0" y="465" width="76.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="852" y="476" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">confinement</text>
+<rect x="800.0" y="626" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="802" y="637" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">N</text>
+<rect x="891.0" y="626" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="903" y="637" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="829.0" y="653" width="46.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="852" y="664" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">item 7</text>
+<rect x="800.0" y="760" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="802" y="771" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">0..1</text>
+<rect x="891.0" y="690" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="903" y="701" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="823.0" y="685" width="64.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="855" y="696" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">items 8–9</text>
+<rect x="800.0" y="1213" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="802" y="1224" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">N</text>
+<rect x="898.0" y="735" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="905" y="746" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">1</text>
+<rect x="825.0" y="1240" width="46.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="848" y="1251" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">item 8</text>
+<rect x="370.0" y="626" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="372" y="637" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">N</text>
+<rect x="441.0" y="626" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="453" y="637" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="377.0" y="653" width="70.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="412" y="664" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">treated by</text>
+<rect x="370.0" y="892" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="372" y="903" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">0..1</text>
+<rect x="441.0" y="892" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="453" y="903" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="383.0" y="919" width="58.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="412" y="930" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">1st rate</text>
+<rect x="370.0" y="948" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="372" y="959" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">0..1</text>
+<rect x="441.0" y="948" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="453" y="959" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="383.0" y="975" width="58.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="412" y="986" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">2nd rate</text>
+<rect x="1066.0" y="795" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1078" y="806" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="1066.0" y="914" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1078" y="925" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="1100.0" y="855" width="52.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1126" y="866" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">item 10</text>
+<rect x="1066.0" y="1135" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1078" y="1146" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">N</text>
+<rect x="1066.0" y="1179" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1078" y="1190" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">1</text>
+<rect x="1099.0" y="1158" width="70.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1134" y="1169" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">attends as</text>
+<rect x="1275.0" y="588" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1277" y="599" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">1</text>
+<rect x="1381.0" y="588" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1413" y="599" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">0..1</text>
+<rect x="1310.0" y="615" width="70.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1345" y="626" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">Part III-A</text>
+<rect x="1275.0" y="662" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1277" y="673" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">1</text>
+<rect x="1381.0" y="1199" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1413" y="1210" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">0..1</text>
+<rect x="1321.0" y="939" width="70.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1356" y="950" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">Part III-B</text>
+<rect x="1275.0" y="722" width="14" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1277" y="733" font-size="11" font-weight="700" text-anchor="start" fill="#0f172a">1</text>
+<rect x="1381.0" y="1464" width="34" height="14" rx="2" fill="white" fill-opacity="0.92"/>
+<text x="1413" y="1475" font-size="11" font-weight="700" text-anchor="end" fill="#0f172a">0..1</text>
+<rect x="1290.0" y="1336" width="52.0" height="15" rx="3" fill="white" fill-opacity="0.94"/>
+<text x="1316" y="1347" font-size="10.5" font-weight="600" text-anchor="middle" fill="#64748b">Part IV</text>
+</svg>

@@ -1,7 +1,7 @@
 import type { SpecialConsiderationsState } from "@/lib/cf2/part2-8-10";
 
 // Shapes shared by every part of the CF2 system. The mock store keeps claims
-// in this form; the Prisma models in prisma/schema.prisma mirror it as columns.
+// in this form; the Prisma models in prisma/schema.prisma mirror it as tables.
 
 export type Role = "CLERK" | "PATIENT" | "ADMIN";
 
@@ -42,11 +42,35 @@ export interface Member {
   middleName: string;
 }
 
+export type Laterality = "LEFT" | "RIGHT" | "BOTH";
+
+export interface RelatedProcedure {
+  procedure: string;
+  rvsCode: string;
+  /** Date of procedure, "YYYY-MM-DD", or null when blank. */
+  dateOfProcedure: string | null;
+  laterality: Laterality | null;
+}
+
 export interface Diagnosis {
   description: string;
   icd10: string;
   procedure: string;
   rvsCode: string;
+  /** Item 7 sub-rows (i, ii, iii) for related procedures, dates, and laterality. */
+  procedures?: RelatedProcedure[];
+}
+
+export interface ReferralFacility {
+  name: string;
+  street: string;
+  city: string;
+  province: string;
+  zipCode: string;
+}
+
+export interface TransferDetails extends ReferralFacility {
+  reason: string;
 }
 
 /** Part II item 10. A null coPay means "No co-pay on top of PhilHealth Benefit". */
@@ -71,9 +95,13 @@ export type SpecialPackage =
 export interface PartII {
   /** Items 1 to 7 (stage 2.1). Date-times are Manila wall time, "YYYY-MM-DDTHH:mm". */
   referredBy: string | null;
+  wasReferred?: boolean | null;
+  referralDetails?: ReferralFacility | null;
   admittedAt: string | null;
   dischargedAt: string | null;
   disposition: string | null;
+  expiredAt?: string | null;
+  transferDetails?: TransferDetails | null;
   accommodation: "PRIVATE" | "NON_PRIVATE" | null;
   admissionDiagnosis: string;
   dischargeDiagnoses: Diagnosis[];
@@ -216,4 +244,24 @@ export interface AuditLog {
   userId: number;
   role: Role;
   at: string;
+}
+
+/** Percent taken off the actual charge. */
+export type DiscountRates = Record<Exclude<DiscountType, "NONE">, number>;
+
+/** HCI and PF amounts are stored directly, as the split differs by kind and circular. */
+export interface CaseRate {
+  /** ICD-10 or RVS code. */
+  code: string;
+  description: string;
+  kind: "MEDICAL" | "PROCEDURE";
+  hci: number;
+  pf: number;
+}
+
+export interface Settings {
+  discountRates: DiscountRates;
+  caseRates: CaseRate[];
+  /** How patients sign Part III-B in the portal. */
+  signatureStyle: SignatureStyle;
 }
