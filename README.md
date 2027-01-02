@@ -50,7 +50,9 @@ These rules live in `src/lib/domain/workflow.ts`.
 
 - `computePartIIIA` in `src/lib/domain/part-iii-a.ts` computes each co-pay, `max(0, actual - discount - benefit)`, and picks the option to tick on the form. The server runs it again on every save.
 - The PhilHealth benefit comes from the case rates in Part II item 9. The amounts in `src/lib/data/default-settings.ts` are **samples, not real rates**. A second medical case rate pays 20% hospital and 30% professional fee; a second procedure pays 10% and 40%.
-- The discount rates are in Admin Portal → Settings.
+- Patients sign with a typed name or a drawn signature. Switch between them in Admin Portal → Settings, where the discount rates are too.
+- If the patient cannot use the portal, the clerk uploads the signed page or records a representative in Stage 3.2.
+- Uploaded scans and signatures are served by `src/app/api/claims/[id]/files/[kind]`, which checks that the user may open the claim.
 - Settings has no table in `prisma/schema.prisma` yet. The group needs to agree on one.
 
 ## Adding your part
