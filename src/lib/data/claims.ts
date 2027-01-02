@@ -1,6 +1,7 @@
 import "server-only";
 import { isDeepStrictEqual } from "node:util";
 import type { AuditAction, Claim, PartII, PartIV, User } from "@/lib/domain/types";
+import { withBenefit } from "@/lib/domain/part-iii-a";
 import { approveClaim, editClaim, submitClaim, WorkflowError } from "@/lib/domain/workflow";
 import { MEMBERS } from "./accounts";
 import { EMPTY_PART_II } from "./seed";
@@ -125,8 +126,17 @@ export function editAudit(before: Claim, after: Claim, signatureCleared: boolean
 /** For stages 2.1 and 2.2. Clears the patient's signature when something changed. */
 export function savePartII(user: User, id: number, version: number, partII: PartII): Claim {
   requireClerk(user);
+  const { caseRates } = readDb().settings;
   return changeClaim(user, id, version, (claim, now) => {
-    const result = editClaim(claim, { partII }, now);
+    const sameRates =
+      partII.firstCaseRate === claim.partII.firstCaseRate &&
+      partII.secondCaseRate === claim.partII.secondCaseRate;
+    // The Part III-A benefit comes from the case rates, so it has to follow them.
+    const edit =
+      claim.partIIIA && !sameRates
+        ? { partII, partIIIA: withBenefit(claim.partIIIA, partII, caseRates) }
+        : { partII };
+    const result = editClaim(claim, edit, now);
     return { claim: result.claim, audit: editAudit(claim, result.claim, result.signatureCleared) };
   });
 }

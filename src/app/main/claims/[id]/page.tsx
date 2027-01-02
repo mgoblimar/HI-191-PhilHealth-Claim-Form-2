@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader, StatusBadge } from "@/components/ui";
+import { ChargesSummary } from "@/features/cf2/charges-summary";
 import { ClaimDetails } from "@/features/cf2/claim-details";
 import { requireRole } from "@/lib/auth/session";
 import { getClaim } from "@/lib/data/claims";
@@ -25,7 +26,10 @@ export default async function ViewClaimPage({ params }: PageProps<"/main/claims/
           )
         }
       />
-      <ClaimDetails claim={claim} />
+      <div className="space-y-5">
+        <ClaimDetails claim={claim} />
+        <ChargesSummary partIIIA={claim.partIIIA} />
+      </div>
     </>
   );
 }
