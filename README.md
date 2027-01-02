@@ -79,7 +79,7 @@ The Supabase database is **shared with other class groups**.
 ## Checks on pull requests
 
 - **CI** runs lint, typecheck, test and build on your branch merged into `main`. "ready to merge" passes only when all four do.
-- **no conflicts** lists the files that conflict with `main`. GitHub does not start CI until they are fixed.
+- **no conflicts** runs when you push a branch, and lists the files that conflict. GitHub does not start CI on a pull request until they are fixed.
 
 To look for conflicts before you push: `git fetch`, then `bash scripts/check-conflicts.sh origin/main HEAD`.
 
