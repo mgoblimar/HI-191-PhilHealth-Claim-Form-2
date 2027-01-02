@@ -39,3 +39,23 @@ export const partIIIASchema: z.ZodType<PartIIIA> = z.object({
   drugsOutside: amount.nullable(),
   diagnosticsOutside: amount.nullable(),
 });
+
+const emptyToNull = (value: unknown) => (value === "" || value === undefined ? null : value);
+
+/** The fields of SignerFields, as sent by a form. */
+export const consentSchema = z.object({
+  signerType: z.enum(["PATIENT", "MEMBER", "REPRESENTATIVE"]),
+  printedName: text.default(""),
+  thumbmarkUsed: z
+    .literal("on")
+    .optional()
+    .transform((value) => value === "on"),
+  assistingHciRep: text.default(""),
+  relationship: z.preprocess(
+    emptyToNull,
+    z.enum(["SPOUSE", "CHILD", "PARENT", "SIBLING", "OTHERS"]).nullable(),
+  ),
+  relationshipOther: text.default(""),
+  reason: z.preprocess(emptyToNull, z.enum(["INCAPACITATED", "OTHER"]).nullable()),
+  reasonOther: text.default(""),
+});
