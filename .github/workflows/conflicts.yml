@@ -1,17 +1,17 @@
 name: Conflicts
 
-# GitHub skips pull_request workflows while a branch conflicts with main, so the
-# conflict check needs pull_request_target, which always runs, from main's copy
-# of this file. Keep it safe: never check out or run the pull request's code here.
+# GitHub skips pull_request workflows while a branch conflicts with main, so
+# this runs on every push to a branch instead. The result also shows on the
+# branch's pull request.
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, edited]
+  push:
+    branches-ignore: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: conflicts-${{ github.event.pull_request.number }}
+  group: conflicts-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -22,12 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Try the merge
-        env:
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          git fetch --no-tags origin "refs/pull/$PR/head"
-          bash scripts/check-conflicts.sh HEAD FETCH_HEAD
+      - run: bash scripts/check-conflicts.sh origin/main HEAD
