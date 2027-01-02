@@ -51,8 +51,8 @@
   --color-series-4: var(--series-4);
   --color-series-5: var(--series-5);
   --color-series-6: var(--series-6);
-  --font-sans: var(--font-public-sans);
-  --font-display: var(--font-archivo);
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-jakarta);
 }
 
 @layer base {
@@ -135,3 +135,54 @@
     animation-duration: 0s !important;
   }
 }
+
+/* ===== Calm theme ===== */
+@layer components {
+  .panel {
+    @apply rounded-2xl p-6 shadow-sm;
+  }
+  .btn {
+    @apply rounded-full px-5;
+  }
+  .field {
+    @apply min-h-11 rounded-xl;
+  }
+  .data-table {
+    @apply overflow-hidden rounded-2xl bg-paper text-[0.95rem] shadow-sm;
+  }
+  .data-table th {
+    @apply border-b border-rule bg-[#eaf4e2] px-4 py-3;
+  }
+  .data-table td,
+  .data-table th[scope="row"] {
+    @apply px-4 py-3 align-middle;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-ground;
+  }
+}
+/* Table actions become small, evenly spaced pills. */
+.data-table td :is(a, button):not(.btn) {
+  display: inline-block;
+  margin: 0.125rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fff;
+  text-decoration: none;
+}
+.data-table td :is(a, button):not(.btn):hover {
+  border-color: var(--link);
+}
+@media print {
+  body,
+  .print-plain,
+  #content {
+    background: #fff !important;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+.rise { animation: rise 0.5s ease-out backwards; }
