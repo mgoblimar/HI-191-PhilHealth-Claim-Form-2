@@ -41,6 +41,46 @@ enum DiscountType {
   @@schema("cf2")
 }
 
+enum SignerType {
+  PATIENT
+  MEMBER
+  REPRESENTATIVE
+
+  @@schema("cf2")
+}
+
+enum SignatureStyle {
+  TYPED
+  PAD
+
+  @@schema("cf2")
+}
+
+enum SigningMethod {
+  PORTAL_ESIGN
+  CLERK_UPLOAD
+  CLERK_MANUAL
+
+  @@schema("cf2")
+}
+
+enum Relationship {
+  SPOUSE
+  CHILD
+  PARENT
+  SIBLING
+  OTHERS
+
+  @@schema("cf2")
+}
+
+enum SignReason {
+  INCAPACITATED
+  OTHER
+
+  @@schema("cf2")
+}
+
 model Users {
   id         Int          @id @default(autoincrement())
   /// Supabase Auth user id
@@ -51,7 +91,8 @@ model Users {
   facilityId String?
   /// Patients only. Belongs to the PhilHealth Member group's table, so no foreign key.
   memberId   String?
-  claims     ClaimForm2[]
+  claims     ClaimForm2[] @relation("CreatedBy")
+  signed     ClaimForm2[] @relation("SignedBy")
   auditLogs  AuditLogs[]
 
   @@schema("cf2")
@@ -65,7 +106,7 @@ model ClaimForm2 {
   status          ClaimStatus @default(DRAFT)
   version         Int         @default(1)
   createdByUserId Int
-  createdBy       Users       @relation(fields: [createdByUserId], references: [id])
+  createdBy       Users       @relation("CreatedBy", fields: [createdByUserId], references: [id])
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
   sentAt          DateTime?
@@ -103,7 +144,30 @@ model ClaimForm2 {
   /// 1 or 2
   partIIIOption        Int?
 
-  // Part III-B: Xenix adds the columns in feat/cf2-part-iii-b.
+  // Part III-B
+  signerType           SignerType?
+  signerPrintedName    String?
+  signatureStyle       SignatureStyle?
+  signatureImagePath   String?
+  thumbmarkUsed        Boolean         @default(false)
+  assistingHciRep      String?
+  repRelationship      Relationship?
+  repRelationshipOther String?
+  repReason            SignReason?
+  repReasonOther       String?
+  signingMethod        SigningMethod?
+  consentScanPath      String?
+  signedByUserId       Int?
+  signedBy             Users?          @relation("SignedBy", fields: [signedByUserId], references: [id])
+  signedAt             DateTime?
+
+  // Patient report and in-app notice
+  correctionParts      String[]
+  correctionNote       String?
+  correctionReportedAt DateTime?
+  patientNotice        String?
+  patientNoticeAt      DateTime?
+
   // Part IV: Lea adds the columns here.
 
   @@index([facilityId, status])

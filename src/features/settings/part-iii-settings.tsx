@@ -2,7 +2,12 @@ import { savePartIIISettings } from "@/app/actions/part-iii";
 import { ActionForm } from "@/components/action-form";
 import { getSettings } from "@/lib/data/part-iii";
 import { peso } from "@/lib/domain/format";
-import type { DiscountRates } from "@/lib/domain/types";
+import type { DiscountRates, SignatureStyle } from "@/lib/domain/types";
+
+const STYLES: Record<SignatureStyle, string> = {
+  TYPED: "Typed name and a checkbox",
+  PAD: "Drawn on a signature pad",
+};
 
 const RATES: [keyof DiscountRates, string][] = [
   ["SENIOR", "Senior citizen"],
@@ -11,17 +16,34 @@ const RATES: [keyof DiscountRates, string][] = [
 ];
 
 export function PartIIISettings() {
-  const { discountRates, caseRates } = getSettings();
+  const { signatureStyle, discountRates, caseRates } = getSettings();
   return (
     <div className="space-y-5">
       <section className="panel">
         <ActionForm
-          key={JSON.stringify(discountRates)}
+          key={JSON.stringify({ signatureStyle, discountRates })}
           action={savePartIIISettings}
           label="Save settings"
           pendingLabel="Saving…"
         >
-          <fieldset className="mb-6">
+          <fieldset>
+            <legend className="text-lg font-bold">How patients sign Part III-B</legend>
+            <div className="mt-2 space-y-2">
+              {Object.entries(STYLES).map(([value, label]) => (
+                <label key={value} className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="signatureStyle"
+                    value={value}
+                    defaultChecked={value === signatureStyle}
+                    className="size-4 accent-link"
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="my-6">
             <legend className="text-lg font-bold">Discount rates</legend>
             <p className="text-sm text-ink-soft">
               Percent of the actual charge. Clerks can change the computed amount on each claim.

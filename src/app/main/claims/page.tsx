@@ -57,6 +57,11 @@ export default async function ClaimManagementPage() {
                           Edit
                         </Link>
                       )}
+                      {claim.status === "PENDING_PATIENT_SIGNATURE" && (
+                        <Link href={`/main/claims/${claim.id}/edit/3-2`} className="link">
+                          Record consent
+                        </Link>
+                      )}
                       {claim.status === "DRAFT" && (
                         <ActionForm
                           action={removeClaim}

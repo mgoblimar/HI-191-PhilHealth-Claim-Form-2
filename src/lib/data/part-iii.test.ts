@@ -2,13 +2,47 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import type { ConsentInput } from "@/lib/domain/consent";
 import type { Claim } from "@/lib/domain/types";
 import { makePartII, makePartIIIA } from "@/test/factories";
 import { MEMBERS, USERS } from "./accounts";
 import { createClaim, getClaim, savePartII } from "./claims";
-import { getSettings, savePartIIIA, updateSettings } from "./part-iii";
+import {
+  getSettings,
+  markViewed,
+  recordConsent,
+  reportClaimProblem,
+  savePartIIIA,
+  signAsPatient,
+  updateSettings,
+} from "./part-iii";
+import { readDb } from "./store";
+import { readUpload } from "./uploads";
 
-const [clerk, , , , admin] = USERS;
+const [clerk, otherClerk, ana, ben, admin] = USERS;
+const PNG = Buffer.from("89504e470d0a1a0a0000", "hex");
+const PDF = Buffer.from("%PDF-1.7 sample");
+
+const consent: ConsentInput = {
+  signerType: "PATIENT",
+  printedName: "ignored for patients",
+  thumbmarkUsed: false,
+  assistingHciRep: "",
+  relationship: null,
+  relationshipOther: "",
+  reason: null,
+  reasonOther: "",
+};
+const representative: ConsentInput = {
+  ...consent,
+  signerType: "REPRESENTATIVE",
+  printedName: "LITO HALIMBAWA",
+  relationship: "SPOUSE",
+  reason: "INCAPACITATED",
+};
+const typed = { style: "TYPED" as const, typedName: "ANA SUBOK HALIMBAWA" };
+
+const actions = () => readDb().auditLogs.map((log) => log.action);
 
 /** J18.9 pays 10,500 to the hospital and 4,500 to doctors in the sample rates. */
 const charges = makePartIIIA({
@@ -87,13 +121,156 @@ describe("saving Part III-A", () => {
     expect(edited.partIIIA?.hci.benefit).toBe(6300);
     expect(edited.status).toBe("DRAFT");
   });
+
+  test("editing after signing clears the signature and logs it", () => {
+    const claim = pending();
+    const signed = signAsPatient(ana, claim.id, claim.version, consent, typed);
+    const edited = savePartIIIA(
+      clerk,
+      claim.id,
+      signed.version,
+      { ...charges, drugsOutside: 50 },
+      { send: false },
+    );
+    expect(edited).toMatchObject({ status: "DRAFT", partIIIB: null });
+    expect(actions().slice(-2)).toEqual(["CLAIM_EDITED", "SIGNATURE_CLEARED_BY_EDIT"]);
+  });
+
+  test("can send an edited signed claim again in one step", () => {
+    const claim = pending();
+    const signed = signAsPatient(ana, claim.id, claim.version, consent, typed);
+    const changed = { ...charges, drugsOutside: 50 };
+    const sent = savePartIIIA(clerk, claim.id, signed.version, changed, { send: true });
+    expect(sent).toMatchObject({ status: "PENDING_PATIENT_SIGNATURE", partIIIB: null });
+  });
 });
 
-describe("settings", () => {
+describe("signing in the portal", () => {
+  test("signs with the member's own name and logs it", () => {
+    const claim = pending();
+    const signed = signAsPatient(ana, claim.id, claim.version, consent, typed);
+    expect(signed.status).toBe("SIGNED");
+    expect(signed.partIIIB).toMatchObject({
+      printedName: "ANA SUBOK HALIMBAWA",
+      method: "PORTAL_ESIGN",
+      signatureStyle: "TYPED",
+      signedByUserId: ana.id,
+    });
+    expect(actions().at(-1)).toBe("PATIENT_SIGNED_III_B");
+  });
+
+  test("another patient cannot sign or report the claim", () => {
+    const claim = pending();
+    expect(() => signAsPatient(ben, claim.id, claim.version, consent, typed)).toThrow();
+    expect(() => reportClaimProblem(ben, claim.id, claim.version, ["HCI_CHARGES"], "x")).toThrow();
+  });
+
+  test("a clerk cannot sign as the patient", () => {
+    const claim = pending();
+    expect(() => signAsPatient(clerk, claim.id, claim.version, consent, typed)).toThrow();
+  });
+
+  test("refuses a typed name that does not match", () => {
+    const claim = pending();
+    const wrong = { ...typed, typedName: "Someone Else" };
+    expect(() => signAsPatient(ana, claim.id, claim.version, consent, wrong)).toThrow(/exactly/i);
+  });
+
+  test("refuses the style that Settings has not chosen", () => {
+    const claim = pending();
+    const pad = { style: "PAD" as const, image: PNG };
+    expect(() => signAsPatient(ana, claim.id, claim.version, consent, pad)).toThrow(/reload/i);
+  });
+
+  test("stores a drawn signature when the pad is switched on", () => {
+    updateSettings(admin, { signatureStyle: "PAD" });
+    const claim = pending();
+    const pad = { style: "PAD" as const, image: PNG };
+    const signed = signAsPatient(ana, claim.id, claim.version, consent, pad);
+    expect(readUpload(signed.partIIIB!.signatureFile!)?.bytes).toEqual(PNG);
+  });
+
+  test("needs no written signature when a thumbmark is used", () => {
+    const claim = pending();
+    const thumbmark = { ...consent, thumbmarkUsed: true, assistingHciRep: "Nurse Sample" };
+    const signed = signAsPatient(ana, claim.id, claim.version, thumbmark, null);
+    expect(signed.partIIIB).toMatchObject({ thumbmarkUsed: true, signatureStyle: null });
+    const again = pending();
+    expect(() => signAsPatient(ana, again.id, again.version, consent, null)).toThrow(/signature/i);
+  });
+
+  test("refuses to sign a version the patient did not review", () => {
+    const claim = pending();
+    expect(() => signAsPatient(ana, claim.id, claim.version - 1, consent, typed)).toThrow(/changed/i);
+  });
+});
+
+describe("reporting a problem", () => {
+  test("keeps the marked parts and the note for the clerk", () => {
+    const claim = pending();
+    reportClaimProblem(ana, claim.id, claim.version, ["HCI_CHARGES"], "  Room was 2 days ");
+    expect(getClaim(clerk, claim.id)).toMatchObject({
+      status: "NEEDS_CORRECTION",
+      correction: { parts: ["HCI_CHARGES"], note: "Room was 2 days" },
+    });
+  });
+
+  test("requires a part and a note", () => {
+    const claim = pending();
+    expect(() => reportClaimProblem(ana, claim.id, claim.version, [], "x")).toThrow(/part/i);
+    expect(() => reportClaimProblem(ana, claim.id, claim.version, ["DISCOUNT"], " ")).toThrow(/note|what/i);
+  });
+});
+
+describe("clerk fallback", () => {
+  test("records an authorized representative", () => {
+    const claim = pending();
+    const signed = recordConsent(clerk, claim.id, claim.version, representative, null);
+    expect(signed.partIIIB).toMatchObject({ method: "CLERK_MANUAL", printedName: "LITO HALIMBAWA" });
+    expect(actions().at(-1)).toBe("CONSENT_RECORDED_BY_CLERK");
+  });
+
+  test("only a representative can be recorded without a scan", () => {
+    const claim = pending();
+    expect(() => recordConsent(clerk, claim.id, claim.version, consent, null)).toThrow(/representative/i);
+  });
+
+  test("stores an uploaded consent scan", () => {
+    const claim = pending();
+    const signed = recordConsent(clerk, claim.id, claim.version, consent, PDF);
+    expect(signed.partIIIB?.method).toBe("CLERK_UPLOAD");
+    expect(readUpload(signed.partIIIB!.consentScan!)?.contentType).toBe("application/pdf");
+    expect(actions().at(-1)).toBe("CONSENT_UPLOADED_BY_CLERK");
+  });
+
+  test("refuses a file that is not a PDF, JPG or PNG", () => {
+    const claim = pending();
+    const html = Buffer.from("<script>alert(1)</script>");
+    expect(() => recordConsent(clerk, claim.id, claim.version, consent, html)).toThrow(/PDF/);
+  });
+
+  test("another facility's clerk cannot record consent", () => {
+    const claim = pending();
+    expect(() => recordConsent(otherClerk, claim.id, claim.version, representative, null)).toThrow();
+  });
+});
+
+describe("other rules", () => {
+  test("logs the first view of each version once", () => {
+    const claim = pending();
+    markViewed(ana, claim.id);
+    markViewed(ana, claim.id);
+    expect(actions().filter((action) => action === "CLAIM_VIEWED_BY_PATIENT")).toHaveLength(1);
+  });
+
   test("only an administrator can change settings", () => {
     const discountRates = { SENIOR: 25, PWD: 20, PERSONAL: 5 };
     expect(() => updateSettings(clerk, { discountRates })).toThrow();
     updateSettings(admin, { discountRates });
     expect(getSettings().discountRates).toEqual(discountRates);
+  });
+
+  test("a file name cannot reach outside the upload folder", () => {
+    expect(readUpload("../db.json")).toBeNull();
   });
 });
