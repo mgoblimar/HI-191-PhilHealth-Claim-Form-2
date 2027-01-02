@@ -81,6 +81,66 @@ enum SignReason {
   @@schema("cf2")
 }
 
+enum Disposition {
+  IMPROVED
+  RECOVERED
+  HOME_DAMA
+  ABSCONDED
+  EXPIRED
+  TRANSFERRED
+
+  @@schema("cf2")
+}
+
+enum Accommodation {
+  PRIVATE
+  NON_PRIVATE
+
+  @@schema("cf2")
+}
+
+enum Laterality {
+  LEFT
+  RIGHT
+  BOTH
+
+  @@schema("cf2")
+}
+
+enum TbDotsPhase {
+  INTENSIVE
+  MAINTENANCE
+
+  @@schema("cf2")
+}
+
+/// What a date in Part II item 8 is for: a repetitive procedure session, a
+/// prenatal check-up, or an animal bite dose.
+enum ServiceType {
+  HEMODIALYSIS
+  PERITONEAL_DIALYSIS
+  BLOOD_TRANSFUSION
+  BRACHYTHERAPY
+  CHEMOTHERAPY
+  RADIOTHERAPY_LINAC
+  RADIOTHERAPY_COBALT
+  SIMPLE_DEBRIDEMENT
+  MCP_CHECKUP
+  ARV_DAY_0
+  ARV_DAY_3
+  ARV_DAY_7
+  RIG
+
+  @@schema("cf2")
+}
+
+enum CaseRateKind {
+  MEDICAL
+  PROCEDURE
+
+  @@schema("cf2")
+}
+
 model Users {
   id         Int             @id @default(autoincrement())
   /// Supabase Auth user id
@@ -113,11 +173,15 @@ model ClaimForm2 {
   approvedAt      DateTime?
   submittedAt     DateTime?
 
-  // Part II items 1 to 7: Je adds the columns here.
-  // Part II items 8 to 10: MacB adds the columns here.
-
-  charges ClaimCharges?
-  consent MemberConsent?
+  // One table per section of the paper form
+  confinement           ConfinementDetails?
+  diagnoses             ClaimDiagnoses[]
+  specialConsiderations SpecialConsiderations?
+  serviceDates          ClaimServiceDates[]
+  professionals         ClaimProfessionals[]
+  charges               ClaimCharges?
+  consent               MemberConsent?
+  certification         HciCertification?
 
   // Patient report and in-app notice
   correctionParts      String[]
@@ -126,10 +190,131 @@ model ClaimForm2 {
   patientNotice        String?
   patientNoticeAt      DateTime?
 
-  // Part IV: Lea adds the columns here.
-
   @@index([facilityId, status])
   @@index([memberId])
+  @@schema("cf2")
+}
+
+/// Part II items 2 to 6. Drafts are saved half-filled, so most columns may be null.
+model ConfinementDetails {
+  claimId              Int            @id
+  claim                ClaimForm2     @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  /// Null until the clerk answers item 2
+  isReferred           Boolean?
+  referringHciName     String?
+  referringHciStreet   String?
+  referringHciCity     String?
+  referringHciProvince String?
+  referringHciZip      String?
+  /// Date-times in this table are Manila wall time, as written on the form
+  admittedAt           DateTime?
+  dischargedAt         DateTime?
+  disposition          Disposition?
+  expiredAt            DateTime?
+  transferHciName      String?
+  transferHciStreet    String?
+  transferHciCity      String?
+  transferHciProvince  String?
+  transferHciZip       String?
+  transferReason       String?
+  accommodation        Accommodation?
+  admissionDiagnosis   String         @default("")
+
+  @@schema("cf2")
+}
+
+/// Part II item 7, one row per discharge diagnosis (a, b, ...).
+model ClaimDiagnoses {
+  id          Int               @id @default(autoincrement())
+  claimId     Int
+  claim       ClaimForm2        @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  /// Order on the form, from 1
+  lineNo      Int
+  description String            @default("")
+  icd10Code   String            @default("")
+  procedures  ClaimProcedures[]
+
+  @@unique([claimId, lineNo])
+  @@schema("cf2")
+}
+
+/// Part II item 7, one row per related procedure (i, ii, iii) of a diagnosis.
+model ClaimProcedures {
+  id            Int            @id @default(autoincrement())
+  diagnosisId   Int
+  diagnosis     ClaimDiagnoses @relation(fields: [diagnosisId], references: [id], onDelete: Cascade)
+  /// Order under the diagnosis, from 1
+  lineNo        Int
+  description   String         @default("")
+  rvsCode       String         @default("")
+  procedureDate DateTime?      @db.Date
+  laterality    Laterality?
+
+  @@unique([diagnosisId, lineNo])
+  @@schema("cf2")
+}
+
+/// Part II items 8 and 9. The dates of item 8 are in ClaimServiceDates.
+model SpecialConsiderations {
+  claimId              Int          @id
+  claim                ClaimForm2   @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  /// Ticked procedures of item 8.a, kept even when no date is listed yet
+  repetitiveProcedures String[]
+  /// Null when the Z-Benefit box is not ticked
+  zBenefitCode         String?
+  hasMcpPackage        Boolean      @default(false)
+  hasTbDotsPackage     Boolean      @default(false)
+  tbDotsPhase          TbDotsPhase?
+  hasAnimalBitePackage Boolean      @default(false)
+  /// Null when "Others" is not ticked
+  animalBiteOthers     String?
+  hasNewbornPackage    Boolean      @default(false)
+  essentialNewbornCare String[]
+  newbornHearingTest   Boolean      @default(false)
+  newbornScreeningTest Boolean      @default(false)
+  newbornScreeningNo   String?
+  hasHivPackage        Boolean      @default(false)
+  hivLaboratoryNo      String?
+  hivNotes             String?
+  /// CaseRates.code as the clerk typed it. No foreign key, so a code that is not
+  /// in the list can still be saved.
+  firstCaseRate        String?
+  secondCaseRate       String?
+
+  @@schema("cf2")
+}
+
+/// Part II item 8, one row per date.
+model ClaimServiceDates {
+  id          Int         @id @default(autoincrement())
+  claimId     Int
+  claim       ClaimForm2  @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  serviceType ServiceType
+  /// Order within the service type, from 1. For MCP_CHECKUP, the visit number.
+  lineNo      Int
+  /// Null while the clerk has not entered it
+  serviceDate DateTime?   @db.Date
+  /// Chemotherapy only
+  cycleNo     String?
+
+  @@unique([claimId, serviceType, lineNo])
+  @@schema("cf2")
+}
+
+/// Part II item 10, one row per healthcare professional.
+model ClaimProfessionals {
+  id              Int        @id @default(autoincrement())
+  claimId         Int
+  claim           ClaimForm2 @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  /// Belongs to the Healthcare Professional group's table, so no foreign key.
+  accreditationNo String     @default("")
+  printedName     String     @default("")
+  signaturePath   String?
+  dateSigned      DateTime?  @db.Date
+  /// Null means "No co-pay on top of PhilHealth Benefit"
+  coPay           Decimal?   @db.Decimal(12, 2)
+
+  @@index([claimId])
   @@schema("cf2")
 }
 
@@ -188,6 +373,41 @@ model MemberConsent {
   signedByUserId       Int
   signedBy             Users           @relation(fields: [signedByUserId], references: [id])
   signedAt             DateTime
+
+  @@schema("cf2")
+}
+
+/// Part IV. Added when the HCI representative's details are first saved.
+model HciCertification {
+  claimId           Int        @id
+  claim             ClaimForm2 @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  hciRepName        String
+  hciRepDesignation String
+  hciRepDateSigned  DateTime   @db.Date
+
+  @@schema("cf2")
+}
+
+/// Case rates the PhilHealth benefit is computed from. Edited in Admin Portal, Settings.
+model CaseRates {
+  /// ICD-10 or RVS code
+  code        String       @id
+  description String
+  kind        CaseRateKind
+  hciAmount   Decimal      @db.Decimal(12, 2)
+  pfAmount    Decimal      @db.Decimal(12, 2)
+
+  @@schema("cf2")
+}
+
+/// System settings. Always a single row, with id 1.
+model Settings {
+  id                   Int            @id @default(1)
+  /// Percent taken off the actual charge, such as 20
+  seniorDiscountRate   Decimal        @db.Decimal(5, 2)
+  pwdDiscountRate      Decimal        @db.Decimal(5, 2)
+  personalDiscountRate Decimal        @db.Decimal(5, 2)
+  signatureStyle       SignatureStyle @default(TYPED)
 
   @@schema("cf2")
 }

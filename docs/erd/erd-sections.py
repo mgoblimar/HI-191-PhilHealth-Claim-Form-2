@@ -31,7 +31,6 @@ SCALE = 2
 # Semantic palette (kept consistent with docs/erd/erd.py)
 SHARED = "#8a5a00"    # read-only table owned by another class group
 CURRENT = "#14532d"   # already modeled in prisma/schema.prisma
-PROPOSED = "#1d4ed8"  # proposed new table / form section table
 BORDER_DEFAULT = "#334155"
 LINE_COLOR = "#334155"
 TEXT_DARK = "#0f172a"
@@ -40,7 +39,6 @@ TEXT_TAG = "#b91c1c"
 BG_PAGE = "#ffffff"
 BG_SUB_SHARED = "#fef3c7"
 BG_SUB_CURRENT = "#dcfce7"
-BG_SUB_PROPOSED = "#dbeafe"
 BG_CARD = "#f8fafc"
 RULE_GREEN = "#14532d"
 
@@ -114,7 +112,7 @@ TABLES: dict[str, Table] = {
     # ---------- Column 0: Secondary Left Tables ----------
     "ClaimProcedures": Table(
         "ClaimProcedures", "ClaimProcedures", "Part II, item 7",
-        PROPOSED, BG_SUB_PROPOSED, x=45, y=572, w=315,
+        CURRENT, BG_SUB_CURRENT, x=45, y=572, w=315,
         columns=[
             c("id", "int", "PK"),
             c("diagnosisId", "int", "FK"),
@@ -127,7 +125,7 @@ TABLES: dict[str, Table] = {
     ),
     "CaseRates": Table(
         "CaseRates", "CaseRates", "Lookup · cf2",
-        PROPOSED, BG_SUB_PROPOSED, x=45, y=855, w=315,
+        CURRENT, BG_SUB_CURRENT, x=45, y=855, w=315,
         columns=[
             c("code", "text", "PK"),
             c("description", "text"),
@@ -140,7 +138,7 @@ TABLES: dict[str, Table] = {
     # ---------- Column 1: Part II Sections (in paper order) ----------
     "ConfinementDetails": Table(
         "ConfinementDetails", "ConfinementDetails", "Part II, items 2–6",
-        PROPOSED, BG_SUB_PROPOSED, x=465, y=135, w=325,
+        CURRENT, BG_SUB_CURRENT, x=465, y=135, w=325,
         columns=[
             c("claimId", "int", "PK,FK"),
             c("isReferred", "boolean"),
@@ -165,7 +163,7 @@ TABLES: dict[str, Table] = {
     ),
     "ClaimDiagnoses": Table(
         "ClaimDiagnoses", "ClaimDiagnoses", "Part II, item 7",
-        PROPOSED, BG_SUB_PROPOSED, x=465, y=572, w=325,
+        CURRENT, BG_SUB_CURRENT, x=465, y=572, w=325,
         columns=[
             c("id", "int", "PK"),
             c("claimId", "int", "FK"),
@@ -176,12 +174,13 @@ TABLES: dict[str, Table] = {
     ),
     "SpecialConsiderations": Table(
         "SpecialConsiderations", "SpecialConsiderations", "Part II, items 8–9",
-        PROPOSED, BG_SUB_PROPOSED, x=465, y=755, w=325,
+        CURRENT, BG_SUB_CURRENT, x=465, y=755, w=325,
         columns=[
             c("claimId", "int", "PK,FK"),
             c("repetitiveProcedures", "text[]"),
             c("zBenefitCode", "text"),
             c("hasMcpPackage", "boolean"),
+            c("hasTbDotsPackage", "boolean"),
             c("tbDotsPhase", "TbDotsPhase"),
             c("hasAnimalBitePackage", "boolean"),
             c("animalBiteOthers", "text"),
@@ -193,17 +192,18 @@ TABLES: dict[str, Table] = {
             c("hasHivPackage", "boolean"),
             c("hivLaboratoryNo", "text"),
             c("hivNotes", "text"),
-            c("firstCaseRate", "text", "FK"),
-            c("secondCaseRate", "text", "FK"),
+            c("firstCaseRate", "text", "REF"),
+            c("secondCaseRate", "text", "REF"),
         ],
     ),
     "ClaimServiceDates": Table(
         "ClaimServiceDates", "ClaimServiceDates", "Part II, item 8",
-        PROPOSED, BG_SUB_PROPOSED, x=465, y=1158, w=325,
+        CURRENT, BG_SUB_CURRENT, x=465, y=1158, w=325,
         columns=[
             c("id", "int", "PK"),
             c("claimId", "int", "FK"),
             c("serviceType", "ServiceType"),
+            c("lineNo", "int"),
             c("serviceDate", "date"),
             c("cycleNo", "text"),
         ],
@@ -258,7 +258,7 @@ TABLES: dict[str, Table] = {
     ),
     "ClaimProfessionals": Table(
         "ClaimProfessionals", "ClaimProfessionals", "Part II, item 10",
-        PROPOSED, BG_SUB_PROPOSED, x=915, y=940, w=350,
+        CURRENT, BG_SUB_CURRENT, x=915, y=940, w=350,
         columns=[
             c("id", "int", "PK"),
             c("claimId", "int", "FK"),
@@ -288,7 +288,7 @@ TABLES: dict[str, Table] = {
             c("name", "text"),
             c("role", "Role"),
             c("facilityId", "text", "REF"),
-            c("memberId", "text", "REF,UK"),
+            c("memberId", "text", "REF"),
         ],
     ),
     "AuditLogs": Table(
@@ -354,7 +354,7 @@ TABLES: dict[str, Table] = {
     ),
     "HciCertification": Table(
         "HciCertification", "HciCertification", "Part IV",
-        PROPOSED, BG_SUB_PROPOSED, x=1425, y=1418, w=320,
+        CURRENT, BG_SUB_CURRENT, x=1425, y=1418, w=320,
         columns=[
             c("claimId", "int", "PK,FK"),
             c("hciRepName", "text"),
@@ -366,7 +366,7 @@ TABLES: dict[str, Table] = {
     # ---------- Column 4 (Right Rail): Standalone Settings ----------
     "Settings": Table(
         "Settings", "Settings", "Config · Singleton",
-        PROPOSED, BG_SUB_PROPOSED, x=1880, y=545, w=355,
+        CURRENT, BG_SUB_CURRENT, x=1880, y=545, w=355,
         columns=[
             c("id", "int", "PK"),
             c("seniorDiscountRate", "decimal"),
@@ -474,12 +474,12 @@ RELATIONSHIPS: list[Relationship] = [
     Relationship(
         points=[(360, 912), (465, 912)],
         start_card="0..1", end_card="N",
-        label="1st rate", label_pos=(412, 928), dashed=False,
+        label="1st rate", label_pos=(412, 928), dashed=True,
     ),
     Relationship(
         points=[(360, 968), (465, 968)],
         start_card="0..1", end_card="N",
-        label="2nd rate", label_pos=(412, 984), dashed=False,
+        label="2nd rate", label_pos=(412, 984), dashed=True,
     ),
     # --- Part II item 10 <-> ClaimForm2 & HealthcareProfessional ---
     Relationship(
@@ -573,7 +573,7 @@ def check_geometry() -> None:
 
 # -------------------- Side cards (Legend + Section Guide) --------------------
 
-LEGEND_BOX = (1880, 145, 355, 336)
+LEGEND_BOX = (1880, 145, 355, 310)
 MAPPING_BOX = (1880, 740, 355, 290)
 
 
@@ -652,7 +652,6 @@ def render_svg() -> None:
     legend_swatches = [
         (SHARED, "Shared table (other group, read only)"),
         (CURRENT, "Already in prisma/schema.prisma"),
-        (PROPOSED, "Proposed table / form section"),
     ]
     cy = ly + 52
     for color, text in legend_swatches:
@@ -839,7 +838,6 @@ def render_png() -> None:
     for color, text in [
         (SHARED, "Shared table (other group, read only)"),
         (CURRENT, "Already in prisma/schema.prisma"),
-        (PROPOSED, "Proposed table / form section"),
     ]:
         draw.rectangle([(lx + 12) * SCALE, cy * SCALE, (lx + 32) * SCALE, (cy + 14) * SCALE], fill=color)
         _text_pillow(draw, (lx + 40, cy - 1), text, f_note, TEXT_DARK)
