@@ -42,11 +42,35 @@ export interface Member {
   middleName: string;
 }
 
+export type Laterality = "LEFT" | "RIGHT" | "BOTH";
+
+export interface RelatedProcedure {
+  procedure: string;
+  rvsCode: string;
+  /** Date of procedure, "YYYY-MM-DD", or null when blank. */
+  dateOfProcedure: string | null;
+  laterality: Laterality | null;
+}
+
 export interface Diagnosis {
   description: string;
   icd10: string;
   procedure: string;
   rvsCode: string;
+  /** Item 7 sub-rows (i, ii, iii) for related procedures, dates, and laterality. */
+  procedures?: RelatedProcedure[];
+}
+
+export interface ReferralFacility {
+  name: string;
+  street: string;
+  city: string;
+  province: string;
+  zipCode: string;
+}
+
+export interface TransferDetails extends ReferralFacility {
+  reason: string;
 }
 
 /** Part II item 10. A null coPay means "No co-pay on top of PhilHealth Benefit". */
@@ -71,9 +95,13 @@ export type SpecialPackage =
 export interface PartII {
   /** Items 1 to 7 (stage 2.1). Date-times are Manila wall time, "YYYY-MM-DDTHH:mm". */
   referredBy: string | null;
+  wasReferred?: boolean | null;
+  referralDetails?: ReferralFacility | null;
   admittedAt: string | null;
   dischargedAt: string | null;
   disposition: string | null;
+  expiredAt?: string | null;
+  transferDetails?: TransferDetails | null;
   accommodation: "PRIVATE" | "NON_PRIVATE" | null;
   admissionDiagnosis: string;
   dischargeDiagnoses: Diagnosis[];
