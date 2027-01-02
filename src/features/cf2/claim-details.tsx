@@ -1,4 +1,5 @@
 import { Facts } from "@/components/ui";
+import { ACCOMMODATION_OPTIONS, DISPOSITION_OPTIONS } from "@/lib/cf2/part2-1-7";
 import { FACILITIES, MEMBERS } from "@/lib/data/accounts";
 import { formatDate, memberName, peso } from "@/lib/domain/format";
 import type { Claim } from "@/lib/domain/types";
@@ -8,6 +9,11 @@ export function ClaimDetails({ claim }: { claim: Claim }) {
   const facility = FACILITIES.find((f) => f.id === claim.facilityId);
   const member = MEMBERS.find((m) => m.id === claim.memberId);
   const { partII } = claim;
+  const dispositionLabel =
+    DISPOSITION_OPTIONS.find((d) => d.value === partII.disposition)?.label ?? partII.disposition;
+  const accommodationLabel = ACCOMMODATION_OPTIONS.find(
+    (a) => a.value === partII.accommodation,
+  )?.label;
   return (
     <div className="space-y-5">
       <section className="panel">
@@ -26,8 +32,11 @@ export function ClaimDetails({ claim }: { claim: Claim }) {
           items={[
             ["Patient", member && memberName(member)],
             ["PIN", claim.memberId],
+            ["Referred by another HCI", partII.referredBy ?? (partII.wasReferred === false ? "No" : undefined)],
             ["Admitted", formatDate(partII.admittedAt)],
             ["Discharged", formatDate(partII.dischargedAt)],
+            ["Disposition", dispositionLabel],
+            ["Accommodation", accommodationLabel],
             ["Admission diagnosis", partII.admissionDiagnosis],
             [
               "Discharge diagnoses",
