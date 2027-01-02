@@ -3,7 +3,7 @@ import type { SpecialConsiderationsState } from "@/lib/cf2/part2-8-10";
 // Shapes shared by every part of the CF2 system. The mock store keeps claims
 // in this form; the Prisma models in prisma/schema.prisma mirror it as tables.
 
-export type Role = "CLERK" | "PATIENT" | "ADMIN";
+export type Role = "CLERK" | "PATIENT" | "DOCTOR" | "ADMIN";
 
 export type ClaimStatus =
   | "DRAFT"
@@ -17,10 +17,12 @@ export interface User {
   id: number;
   name: string;
   role: Role;
-  /** Set for clerks only. */
+  /** Set for clerks (and optionally affiliated doctors). */
   facilityId: string | null;
   /** Set for patients only. */
   memberId: string | null;
+  /** Set for accredited doctors only (`####-#########-#`). */
+  accreditationNo?: string | null;
 }
 
 export interface Facility {
@@ -73,14 +75,29 @@ export interface TransferDetails extends ReferralFacility {
   reason: string;
 }
 
+export type ProfessionalSignStatus =
+  | "NOT_SENT"
+  | "PENDING_SIGNATURE"
+  | "SIGNED"
+  | "REJECTED";
+
+export type ProfessionalSignMethod = "PORTAL" | "IN_PERSON";
+
 /** Part II item 10. A null coPay means "No co-pay on top of PhilHealth Benefit". */
 export interface ClaimProfessional {
+  id?: string;
   accreditationNo: string;
   name: string;
   coPay: number | null;
-  /** Hand-drawn signature (PNG data URL) and the date signed, "mm-dd-yyyy". Set by the item 10 encoder. */
+  /** Hand-drawn or generated signature (PNG data URL) and the date signed, "mm-dd-yyyy". */
   signatureDataUrl?: string;
   dateSigned?: string;
+  signatureStatus?: ProfessionalSignStatus;
+  signatureMethod?: ProfessionalSignMethod | null;
+  sentForSignatureAt?: string | null;
+  signedByUserId?: number | null;
+  signedAt?: string | null;
+  rejectionNote?: string | null;
 }
 
 export type SpecialPackage =
@@ -226,6 +243,10 @@ export type AuditAction =
   | "CLAIM_CREATED"
   | "CLAIM_EDITED"
   | "CLAIM_DELETED"
+  | "CLAIM_SENT_TO_DOCTOR"
+  | "DOCTOR_SIGNED_ITEM_10"
+  | "DOCTOR_REQUESTED_CHANGES"
+  | "DOCTOR_SIGNATURE_CLEARED"
   | "CLAIM_SENT_FOR_SIGNATURE"
   | "CLAIM_VIEWED_BY_PATIENT"
   | "PATIENT_SIGNED_III_B"

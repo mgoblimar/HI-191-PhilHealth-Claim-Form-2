@@ -25,6 +25,12 @@ const STATUS_STYLE: Record<string, string> = {
   SUSPENDED: "border-danger bg-danger-wash text-danger",
 };
 
+const ACCREDITATION_STATUS_OPTIONS = [
+  { value: "ACCREDITED", label: "Accredited" },
+  { value: "EXPIRED", label: "Expired" },
+  { value: "SUSPENDED", label: "Suspended" },
+];
+
 function Badge({ status }: { status: AccreditationStatus | PhilHealthMember["status"] }) {
   return (
     <span className={`inline-block rounded-sm border px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[status]}`}>
@@ -38,6 +44,27 @@ const facilityDefinition: PanelDefinition<HealthFacility> = {
   searchPlaceholder: "Facility name or PAN",
   noun: "facility",
   nounPlural: "facilities",
+  filters: [
+    {
+      id: "type",
+      label: "Facility type",
+      allLabel: "All types",
+      getValue: (f) => f.facilityType,
+    },
+    {
+      id: "region",
+      label: "Region",
+      allLabel: "All regions",
+      getValue: (f) => f.region,
+    },
+    {
+      id: "status",
+      label: "Status",
+      allLabel: "All statuses",
+      getValue: (f) => f.status,
+      options: ACCREDITATION_STATUS_OPTIONS,
+    },
+  ],
   rowKey: (f) => f.id,
   columns: [
     { header: "PAN", cell: (f) => <span className="whitespace-nowrap">{f.pan}</span> },
@@ -65,6 +92,27 @@ const professionalDefinition: PanelDefinition<HealthcareProfessional> = {
   searchLabel: "Search professionals",
   searchPlaceholder: "Name or accreditation number",
   noun: "professional",
+  filters: [
+    {
+      id: "specialty",
+      label: "Specialty",
+      allLabel: "All specialties",
+      getValue: (p) => p.specialty,
+    },
+    {
+      id: "facility",
+      label: "Primary facility",
+      allLabel: "All facilities",
+      getValue: (p) => p.facilityName,
+    },
+    {
+      id: "status",
+      label: "Status",
+      allLabel: "All statuses",
+      getValue: (p) => p.status,
+      options: ACCREDITATION_STATUS_OPTIONS,
+    },
+  ],
   rowKey: (p) => p.id,
   columns: [
     { header: "Accreditation no.", cell: (p) => <span className="whitespace-nowrap">{p.accreditationNo}</span> },
@@ -92,6 +140,34 @@ const memberDefinition: PanelDefinition<PhilHealthMember> = {
   searchLabel: "Search members",
   searchPlaceholder: "Full name or PIN",
   noun: "member",
+  filters: [
+    {
+      id: "category",
+      label: "Category",
+      allLabel: "All categories",
+      getValue: (m) => m.category,
+    },
+    {
+      id: "sex",
+      label: "Sex",
+      allLabel: "All sexes",
+      getValue: (m) => m.sex,
+      options: [
+        { value: "FEMALE", label: "Female" },
+        { value: "MALE", label: "Male" },
+      ],
+    },
+    {
+      id: "status",
+      label: "Status",
+      allLabel: "All statuses",
+      getValue: (m) => m.status,
+      options: [
+        { value: "ACTIVE", label: "Active" },
+        { value: "INACTIVE", label: "Inactive" },
+      ],
+    },
+  ],
   rowKey: (m) => m.id,
   columns: [
     { header: "PIN", cell: (m) => <span className="whitespace-nowrap">{m.pin}</span> },

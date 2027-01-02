@@ -69,7 +69,11 @@ async function SignedInUser({ role }: { role: Role }) {
       </span>
       <div className="min-w-0 text-sm">
         <p className="font-semibold">{user.name}</p>
-        {facility && <p className="leading-snug text-white/80">{facility.name}</p>}
+        {user.role === "DOCTOR" && user.accreditationNo ? (
+          <p className="leading-snug text-white/80">Acc. No. {user.accreditationNo}</p>
+        ) : (
+          facility && <p className="leading-snug text-white/80">{facility.name}</p>
+        )}
       </div>
     </div>
   );

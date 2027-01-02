@@ -99,6 +99,11 @@ export interface PhilHealthBenefitsState {
 
 export type CoPayMode = "NO_COPAY" | "WITH_COPAY";
 
+import type {
+  ProfessionalSignMethod,
+  ProfessionalSignStatus,
+} from "@/lib/domain/types";
+
 export interface ProfessionalFeeEntry {
   id: string;
   /** `####-#########-#` */
@@ -112,6 +117,12 @@ export interface ProfessionalFeeEntry {
   coPayMode: CoPayMode | null;
   /** Numeric string, PHP. Only meaningful when `coPayMode === "WITH_COPAY"`. */
   coPayAmount: string;
+  signatureStatus?: ProfessionalSignStatus;
+  signatureMethod?: ProfessionalSignMethod | null;
+  sentForSignatureAt?: string | null;
+  signedByUserId?: number | null;
+  signedAt?: string | null;
+  rejectionNote?: string | null;
 }
 
 export interface CF2PartII_8_to_10_Draft {
@@ -140,6 +151,12 @@ export function createProfessionalEntry(id?: string): ProfessionalFeeEntry {
     dateSigned: "",
     coPayMode: null,
     coPayAmount: "",
+    signatureStatus: "NOT_SENT",
+    signatureMethod: null,
+    sentForSignatureAt: null,
+    signedByUserId: null,
+    signedAt: null,
+    rejectionNote: null,
   };
 }
 

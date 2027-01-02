@@ -1,6 +1,7 @@
 import { Facts } from "@/components/ui";
 import { ACCOMMODATION_OPTIONS, DISPOSITION_OPTIONS } from "@/lib/cf2/part2-1-7";
 import { FACILITIES, MEMBERS } from "@/lib/data/accounts";
+import { getProfessionalSignStatus, PROFESSIONAL_STATUS_LABELS } from "@/lib/domain/doctors";
 import { formatDate, memberName, peso } from "@/lib/domain/format";
 import type { Claim } from "@/lib/domain/types";
 
@@ -53,14 +54,41 @@ export function ClaimDetails({ claim }: { claim: Claim }) {
           <p>—</p>
         ) : (
           <ul className="mt-1 divide-y divide-rule border-y border-rule">
-            {partII.professionals.map((doctor) => (
-              <li key={doctor.accreditationNo} className="flex flex-wrap justify-between gap-x-6 py-2">
-                <span>{doctor.name}</span>
-                <span className="text-ink-soft">
-                  {doctor.coPay === null ? "No co-pay" : `Co-pay ${peso(doctor.coPay)}`}
-                </span>
-              </li>
-            ))}
+            {partII.professionals.map((doctor, index) => {
+              const signStatus = getProfessionalSignStatus(doctor);
+              return (
+                <li
+                  key={doctor.id ?? `${doctor.accreditationNo}-${index}`}
+                  className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2"
+                >
+                  <div>
+                    <span className="font-medium">{doctor.name || "Unnamed professional"}</span>
+                    {doctor.accreditationNo && (
+                      <span className="ml-2 text-xs text-ink-soft">({doctor.accreditationNo})</span>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3 text-sm">
+                    <span className="text-ink-soft">
+                      {doctor.coPay === null ? "No co-pay" : `Co-pay ${peso(doctor.coPay)}`}
+                    </span>
+                    <span
+                      className={`inline-block rounded-sm border px-2 py-0.5 text-xs font-semibold ${
+                        signStatus === "SIGNED"
+                          ? "border-green bg-green/25 text-ink"
+                          : signStatus === "PENDING_SIGNATURE"
+                            ? "border-yellow-deep bg-yellow text-ink"
+                            : signStatus === "REJECTED"
+                              ? "border-danger bg-danger-wash text-danger"
+                              : "border-ink/30 bg-ground text-ink-soft"
+                      }`}
+                    >
+                      {PROFESSIONAL_STATUS_LABELS[signStatus]}
+                      {signStatus === "SIGNED" && doctor.dateSigned ? ` (${doctor.dateSigned})` : ""}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>
