@@ -37,7 +37,6 @@ LINE_COLOR = "#334155"
 TEXT_DARK = "#0f172a"
 TEXT_MUTED = "#64748b"
 TEXT_TAG = "#b91c1c"
-TEXT_NEW = "#1d4ed8"
 BG_PAGE = "#ffffff"
 BG_SUB_SHARED = "#fef3c7"
 BG_SUB_CURRENT = "#dcfce7"
@@ -53,10 +52,6 @@ FONT_BOLD_PATHS = [
     r"C:\Windows\Fonts\segoeuib.ttf",
     r"C:\Windows\Fonts\arialbd.ttf",
 ]
-FONT_ITALIC_PATHS = [
-    r"C:\Windows\Fonts\segoeuii.ttf",
-    r"C:\Windows\Fonts\ariali.ttf",
-]
 
 
 def _pick_font(paths: list[str]) -> str:
@@ -68,7 +63,6 @@ def _pick_font(paths: list[str]) -> str:
 
 FONT_REG = _pick_font(FONT_REGULAR_PATHS)
 FONT_BOLD = _pick_font(FONT_BOLD_PATHS)
-FONT_ITAL = _pick_font(FONT_ITALIC_PATHS)
 
 # Table geometry constants
 HEADER_H = 34
@@ -82,7 +76,6 @@ class Column:
     name: str
     kind: str
     key: str = ""
-    is_new: bool = False  # True for proposed columns inside an existing table
 
 
 @dataclass(frozen=True)
@@ -102,8 +95,8 @@ class Table:
         return HEADER_H + SUB_H + ROW_H * len(self.columns) + PAD_BOTTOM
 
 
-def c(name: str, kind: str, key: str = "", is_new: bool = False) -> Column:
-    return Column(name=name, kind=kind, key=key, is_new=is_new)
+def c(name: str, kind: str, key: str = "") -> Column:
+    return Column(name=name, kind=kind, key=key)
 
 
 # Exact entities and columns, preserving every column from docs/erd/erd.py.
@@ -256,11 +249,11 @@ TABLES: dict[str, Table] = {
             c("sentAt", "timestamp"),
             c("approvedAt", "timestamp"),
             c("submittedAt", "timestamp"),
-            c("correctionParts", "text[]", is_new=True),
-            c("correctionNote", "text", is_new=True),
-            c("correctionReportedAt", "timestamp", is_new=True),
-            c("patientNotice", "text", is_new=True),
-            c("patientNoticeAt", "timestamp", is_new=True),
+            c("correctionParts", "text[]"),
+            c("correctionNote", "text"),
+            c("correctionReportedAt", "timestamp"),
+            c("patientNotice", "text"),
+            c("patientNoticeAt", "timestamp"),
         ],
     ),
     "ClaimProfessionals": Table(
@@ -312,7 +305,7 @@ TABLES: dict[str, Table] = {
     ),
     "ClaimCharges": Table(
         "ClaimCharges", "ClaimCharges", "Part III-A",
-        PROPOSED, BG_SUB_PROPOSED, x=1425, y=566, w=320,
+        CURRENT, BG_SUB_CURRENT, x=1425, y=566, w=320,
         columns=[
             c("claimId", "int", "PK,FK"),
             c("hciBreakdown", "json"),
@@ -340,7 +333,7 @@ TABLES: dict[str, Table] = {
     ),
     "MemberConsent": Table(
         "MemberConsent", "MemberConsent", "Part III-B",
-        PROPOSED, BG_SUB_PROPOSED, x=1425, y=1054, w=320,
+        CURRENT, BG_SUB_CURRENT, x=1425, y=1054, w=320,
         columns=[
             c("claimId", "int", "PK,FK"),
             c("signedByUserId", "int", "FK"),
@@ -447,7 +440,7 @@ RELATIONSHIPS: list[Relationship] = [
     ),
     Relationship(
         points=[(1745, 224), (1808, 224), (1808, 1219), (1745, 1219)],
-        start_card="0..1", end_card="N",
+        start_card="1", end_card="N",
         label="records consent", label_pos=(1808, 785), dashed=False,
     ),
     # --- Part II sections & child tables <-> ClaimForm2 ---
@@ -580,7 +573,7 @@ def check_geometry() -> None:
 
 # -------------------- Side cards (Legend + Section Guide) --------------------
 
-LEGEND_BOX = (1880, 145, 355, 358)
+LEGEND_BOX = (1880, 145, 355, 336)
 MAPPING_BOX = (1880, 740, 355, 290)
 
 
@@ -642,12 +635,9 @@ def render_svg() -> None:
                     f'{escape(col.key)}</text>'
                 )
             weight = "700" if col.key else "400"
-            fill = TEXT_NEW if col.is_new else TEXT_DARK
-            style = ' font-style="italic"' if col.is_new else ""
-            suffix = " *" if col.is_new else ""
             parts.append(
-                f'<text x="{name_x}" y="{ry}" font-size="11.5" font-weight="{weight}"{style} fill="{fill}">'
-                f'{escape(col.name + suffix)}</text>'
+                f'<text x="{name_x}" y="{ry}" font-size="11.5" font-weight="{weight}" fill="{TEXT_DARK}">'
+                f'{escape(col.name)}</text>'
             )
             parts.append(
                 f'<text x="{type_x}" y="{ry}" font-size="10.5" text-anchor="end" fill="{TEXT_MUTED}">'
@@ -677,10 +667,9 @@ def render_svg() -> None:
         ("PK,FK", "1:0..1 shared key with ClaimForm2.id"),
         ("UK", "Unique constraint"),
         ("REF", "Logical link (no DB foreign key)"),
-        ("blue *", "Proposed column on existing table"),
     ]
     for k, v in legend_notes:
-        parts.append(f'<text x="{lx + 12}" y="{cy}" font-size="11" font-weight="700" fill="{TEXT_TAG if k != "blue *" else TEXT_NEW}">{escape(k)}</text>')
+        parts.append(f'<text x="{lx + 12}" y="{cy}" font-size="11" font-weight="700" fill="{TEXT_TAG}">{escape(k)}</text>')
         parts.append(f'<text x="{lx + 68}" y="{cy}" font-size="11" fill="{TEXT_DARK}">{escape(v)}</text>')
         cy += 22
     parts.append(f'<line x1="{lx + 12}" y1="{cy}" x2="{lx + lw - 12}" y2="{cy}" stroke="#cbd5e1" stroke-width="1"/>')
@@ -788,7 +777,6 @@ def render_png() -> None:
     f_key = ImageFont.truetype(FONT_BOLD, 9.5 * SCALE)
     f_col = ImageFont.truetype(FONT_REG, 11.5 * SCALE)
     f_col_b = ImageFont.truetype(FONT_BOLD, 11.5 * SCALE)
-    f_col_i = ImageFont.truetype(FONT_ITAL, 11.5 * SCALE)
     f_type = ImageFont.truetype(FONT_REG, 10.5 * SCALE)
     f_card = ImageFont.truetype(FONT_BOLD, 11 * SCALE)
     f_lbl = ImageFont.truetype(FONT_BOLD, 10.5 * SCALE)
@@ -838,10 +826,8 @@ def render_png() -> None:
             ry = t.y + HEADER_H + SUB_H + idx * ROW_H + 3
             if col.key:
                 _text_pillow(draw, (t.x + 8, ry + 1), col.key, f_key, TEXT_TAG)
-            font_use = f_col_b if col.key else (f_col_i if col.is_new else f_col)
-            fill_use = TEXT_NEW if col.is_new else TEXT_DARK
-            suffix = " *" if col.is_new else ""
-            _text_pillow(draw, (name_x, ry), col.name + suffix, font_use, fill_use)
+            font_use = f_col_b if col.key else f_col
+            _text_pillow(draw, (name_x, ry), col.name, font_use, TEXT_DARK)
             _text_pillow(draw, (type_x, ry + 1), col.kind, f_type, TEXT_MUTED, anchor="ra")
 
     # Legend card
@@ -866,9 +852,8 @@ def render_png() -> None:
         ("PK,FK", "1:0..1 shared key with ClaimForm2.id"),
         ("UK", "Unique constraint"),
         ("REF", "Logical link (no DB foreign key)"),
-        ("blue *", "Proposed column on existing table"),
     ]:
-        _text_pillow(draw, (lx + 12, cy), k, f_note_b, TEXT_TAG if k != "blue *" else TEXT_NEW)
+        _text_pillow(draw, (lx + 12, cy), k, f_note_b, TEXT_TAG)
         _text_pillow(draw, (lx + 68, cy), v, f_note, TEXT_DARK)
         cy += 22
     draw.line([(lx + 12) * SCALE, (cy + 4) * SCALE, (lx + lw - 12) * SCALE, (cy + 4) * SCALE], fill="#cbd5e1", width=SCALE)
