@@ -54,14 +54,14 @@ These rules live in `src/lib/domain/workflow.ts`.
 - If the patient cannot use the portal, the clerk uploads the signed page or records a representative in Stage 3.2.
 - Uploaded scans and signatures are served by `src/app/api/claims/[id]/files/[kind]`, which checks that the user may open the claim.
 - In the database, Part III-A is the `ClaimCharges` table and Part III-B is `MemberConsent`, each with at most one row per claim. Clearing a signature deletes the `MemberConsent` row.
-- Settings has no table in `prisma/schema.prisma` yet. The group needs to agree on one.
+- Settings are the `Settings` table (a single row) and `CaseRates`.
 
 ## Adding your part
 
 - Start each page and server action with `await requireRole("CLERK")` (or `PATIENT`, `ADMIN`).
 - Read and change claims only through `src/lib/data/claims.ts`. It checks that the user may touch the claim and writes the audit log.
 - Save Part II with `savePartII`, so the signature rule above is applied.
-- Shared types are in `src/lib/domain/types.ts`. Add your database columns to `prisma/schema.prisma` in your own branch.
+- Shared types are in `src/lib/domain/types.ts`. Every section of the form has its own table in `prisma/schema.prisma`, drawn in `docs/erd/cf2-erd-sections.png`. Change a table in your own branch if your part needs it.
 
 ## Database rules
 
