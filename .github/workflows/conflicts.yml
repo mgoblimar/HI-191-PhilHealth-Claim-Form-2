@@ -1,0 +1,33 @@
+name: Conflicts
+
+# GitHub skips pull_request workflows while a branch conflicts with main, so the
+# conflict check needs pull_request_target, which always runs, from main's copy
+# of this file. Keep it safe: never check out or run the pull request's code here.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conflicts-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  conflicts:
+    name: no conflicts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Try the merge
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags origin "refs/pull/$PR/head"
+          bash scripts/check-conflicts.sh HEAD FETCH_HEAD

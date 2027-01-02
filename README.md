@@ -76,6 +76,13 @@ The Supabase database is **shared with other class groups**.
 | `npm run db:migrate:local` | Create and apply a migration to a local database |
 | `npm run db:studio` | Browse the database |
 
+## Checks on pull requests
+
+- **CI** runs lint, typecheck, test and build on your branch merged into `main`. "ready to merge" passes only when all four do.
+- **no conflicts** lists the files that conflict with `main`. GitHub does not start CI until they are fixed.
+
+To look for conflicts before you push: `git fetch`, then `bash scripts/check-conflicts.sh origin/main HEAD`.
+
 ## Notes
 
 This repository is public. Do not commit `.env` or real patient data.
