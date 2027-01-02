@@ -1,3 +1,4 @@
+import { manilaDateMmDdYyyy } from "@/lib/domain/doctors";
 import { computeRow, suggestDiscount, withBenefit } from "@/lib/domain/part-iii-a";
 import type {
   ChargeRow,
@@ -150,11 +151,26 @@ export function buildSeedClaims(now: Date): Claim[] {
       partII: {
         ...dates,
         professionals: [
-          {
-            accreditationNo: "0000-0000001-1",
-            name: "Dr. Sample Reyes",
-            coPay: pfCoPay > 0 ? pfCoPay : null,
-          },
+          status === "DRAFT"
+            ? {
+                id: "pf-1",
+                accreditationNo: "1011-000104729-1",
+                name: "REYES, SAMPLE, MD",
+                coPay: pfCoPay > 0 ? pfCoPay : null,
+                signatureStatus: "NOT_SENT",
+              }
+            : {
+                id: "pf-1",
+                accreditationNo: "1011-000104729-1",
+                name: "REYES, SAMPLE, MD",
+                coPay: pfCoPay > 0 ? pfCoPay : null,
+                dateSigned: manilaDateMmDdYyyy(sentAt ?? after(1)),
+                signatureStatus: "SIGNED",
+                signatureMethod: "PORTAL",
+                sentForSignatureAt: after(1),
+                signedByUserId: 6,
+                signedAt: sentAt ?? after(2),
+              },
         ],
       },
       partIIIA,
@@ -217,8 +233,20 @@ export function buildSamplePartII(now: Date): PartII {
     firstCaseRate: "J18.9",
     secondCaseRate: "I10",
     professionals: [
-      { accreditationNo: "0000-0000001-1", name: "Dr. Sample Reyes", coPay: 2000 },
-      { accreditationNo: "0000-0000002-2", name: "Dr. Sample Cruz", coPay: null },
+      {
+        id: "pf-1",
+        accreditationNo: "1011-000104729-1",
+        name: "REYES, SAMPLE, MD",
+        coPay: 2000,
+        signatureStatus: "NOT_SENT",
+      },
+      {
+        id: "pf-2",
+        accreditationNo: "1022-000209458-2",
+        name: "CRUZ, SAMPLE, MD",
+        coPay: null,
+        signatureStatus: "NOT_SENT",
+      },
     ],
   };
 }

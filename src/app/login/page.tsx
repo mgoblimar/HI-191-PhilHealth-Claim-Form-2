@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "Sign in" };
 
 const GROUPS: { role: Role; title: string }[] = [
   { role: "CLERK", title: "Facility clerk" },
+  { role: "DOCTOR", title: "Accredited doctor" },
   { role: "PATIENT", title: "Patient" },
   { role: "ADMIN", title: "System administrator" },
 ];
@@ -47,9 +48,15 @@ export default function LoginPage() {
                 <optgroup key={group.role} label={group.title}>
                   {USERS.filter((user) => user.role === group.role).map((user) => {
                     const facility = FACILITIES.find((f) => f.id === user.facilityId);
+                    const label =
+                      user.role === "DOCTOR" && user.accreditationNo
+                        ? `${user.name} (${user.accreditationNo})`
+                        : facility
+                          ? `${user.name}, ${facility.name}`
+                          : user.name;
                     return (
                       <option key={user.id} value={user.id}>
-                        {facility ? `${user.name}, ${facility.name}` : user.name}
+                        {label}
                       </option>
                     );
                   })}

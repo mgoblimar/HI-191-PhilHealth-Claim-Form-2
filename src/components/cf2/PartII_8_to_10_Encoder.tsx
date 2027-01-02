@@ -1,6 +1,15 @@
 "use client";
 
 import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  findDirectoryProfessional,
+  findDoctorUser,
+  formatDoctorPrintedName,
+  manilaDateMmDdYyyy,
+  PROFESSIONAL_STATUS_LABELS,
+  searchDirectoryProfessionals,
+} from "@/lib/domain/doctors";
+import type { ProfessionalSignStatus } from "@/lib/domain/types";
 import { SignatureDialog } from "./SignatureDialog";
 import {
   DATE_FORMAT_LABEL,
@@ -37,6 +46,13 @@ export interface PartII_8_to_10_EncoderProps {
   onChange: (draft: CF2PartII_8_to_10_Draft) => void;
   /** Force-reveal all inline errors/warnings (e.g. after "Validate Draft"). */
   showAllErrors?: boolean;
+  /** Per-card callback to save the draft and send a single doctor's entry to their portal account. */
+  onSendForApproval?: (entryId: string) => void;
+  /** Per-card callback to cancel a pending doctor signature request. */
+  onCancelApproval?: (entryId: string) => void;
+  /** ID of the professional card currently submitting a per-doctor action, or true if global save is pending. */
+  busyEntryId?: string | null;
+  disabled?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -334,10 +350,168 @@ function SessionDates({
 /* Main component                                                     */
 /* ------------------------------------------------------------------ */
 
+const SIGN_STATUS_STYLES: Record<ProfessionalSignStatus, string> = {
+  NOT_SENT: "border-ink/30 bg-ground text-ink-soft",
+  PENDING_SIGNATURE: "border-yellow-deep bg-yellow text-ink",
+  SIGNED: "border-green bg-green/25 text-ink",
+  REJECTED: "border-danger bg-danger-wash text-danger",
+};
+
+function PrintedNameAutocompleteField({
+  listId,
+  value,
+  disabled,
+  onChange,
+  onSelectDoctor,
+}: {
+  listId: string;
+  value: string;
+  disabled?: boolean;
+  onChange: (printedName: string) => void;
+  onSelectDoctor: (accreditationNo: string, printedName: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const results = useMemo(() => searchDirectoryProfessionals(value), [value]);
+  const showMenu = open && !disabled;
+
+  const choose = (accreditationNo: string, displayName: string) => {
+    onSelectDoctor(accreditationNo, formatDoctorPrintedName(displayName));
+    setOpen(false);
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (!showMenu) {
+      if (e.key === "ArrowDown") {
+        setOpen(true);
+        setActiveIndex(0);
+      }
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (results.length > 0) setActiveIndex((i) => (i + 1) % results.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (results.length > 0) setActiveIndex((i) => (i - 1 + results.length) % results.length);
+    } else if (e.key === "Enter" && results[activeIndex]) {
+      e.preventDefault();
+      choose(results[activeIndex].accreditationNo, results[activeIndex].name);
+    } else if (e.key === "Escape") {
+      setOpen(false);
+    }
+  };
+
+  return (
+    <div className="relative">
+      <FieldShell label="Printed Name">
+        <div className="relative">
+          <input
+            type="text"
+            role="combobox"
+            aria-expanded={showMenu}
+            aria-autocomplete="list"
+            aria-controls={showMenu ? listId : undefined}
+            value={value}
+            disabled={disabled}
+            placeholder="LAST NAME, FIRST NAME M.I., MD"
+            autoComplete="off"
+            spellCheck={false}
+            onFocus={() => {
+              if (!disabled) {
+                setOpen(true);
+                setActiveIndex(0);
+              }
+            }}
+            onBlur={() => setOpen(false)}
+            onKeyDown={onKeyDown}
+            onChange={(e) => {
+              onChange(normalizeUpper(e.target.value));
+              setOpen(true);
+              setActiveIndex(0);
+            }}
+            className={`${inputCls("ok")} pr-8 uppercase`}
+          />
+          {!disabled && (
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-label={showMenu ? "Hide doctor options" : "Show doctor options"}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                setOpen((o) => !o);
+                setActiveIndex(0);
+              }}
+              className="absolute inset-y-0 right-1 flex items-center px-2 text-xs text-ink-soft hover:text-ink"
+            >
+              ▾
+            </button>
+          )}
+        </div>
+      </FieldShell>
+
+      {showMenu && (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-label="Accredited doctors"
+          className="absolute right-0 left-0 z-20 mt-1 max-h-56 divide-y divide-rule overflow-y-auto rounded-md border border-ink/40 bg-paper shadow-lg"
+        >
+          {results.map((pro, idx) => {
+            const isAccredited = pro.status === "ACCREDITED";
+            const printed = formatDoctorPrintedName(pro.name);
+            const isActive = idx === activeIndex;
+            return (
+              <li
+                key={pro.id}
+                role="option"
+                aria-selected={isActive}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onMouseDown={(ev) => {
+                  ev.preventDefault();
+                  choose(pro.accreditationNo, pro.name);
+                }}
+                className={`flex cursor-pointer items-start justify-between gap-2 px-3 py-2 text-xs ${
+                  isActive ? "bg-ground" : "hover:bg-ground"
+                }`}
+              >
+                <div className="min-w-0">
+                  <p className="font-semibold text-ink">{printed}</p>
+                  <p className="truncate text-ink-soft">
+                    {pro.name} · {pro.accreditationNo} · {pro.specialty}
+                  </p>
+                </div>
+                <span
+                  className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                    isAccredited
+                      ? "border-green bg-green/20 text-ink"
+                      : "border-danger bg-danger-wash text-danger"
+                  }`}
+                >
+                  {pro.status}
+                </span>
+              </li>
+            );
+          })}
+          {results.length === 0 && (
+            <li className="px-3 py-2 text-xs text-ink-soft">
+              No matching doctor in directory — keep typing to enter manually.
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function PartII_8_to_10_Encoder({
   value,
   onChange,
   showAllErrors = false,
+  onSendForApproval,
+  onCancelApproval,
+  busyEntryId = null,
+  disabled = false,
 }: PartII_8_to_10_EncoderProps) {
   const { item8, item9, item10 } = value;
 
@@ -744,99 +918,290 @@ export function PartII_8_to_10_Encoder({
         <ItemHeading
           no="10"
           title="Accredited Health Care Professional & Fees/Charges"
-          hint="Use additional CF2 if necessary"
+          hint="Send each doctor's entry individually for portal signing, or use Sign in person"
         />
         <div className="space-y-3">
           {item10.map((e, idx) => {
             const base = `item10.${e.id}`;
             const withCoPay = e.coPayMode === "WITH_COPAY";
+            const status: ProfessionalSignStatus =
+              e.signatureStatus ?? (e.signatureDataUrl || e.dateSigned ? "SIGNED" : "NOT_SENT");
+            const isPortalSigned = status === "SIGNED" && e.signatureMethod === "PORTAL";
+            const isPendingDoctor = status === "PENDING_SIGNATURE";
+            const isCardLocked = disabled || isPendingDoctor || isPortalSigned;
+            const isCardBusy = busyEntryId === e.id;
+
+            const dirPro = findDirectoryProfessional(e.accreditationNo);
+            const doctorUser = findDoctorUser(e.accreditationNo);
+            const canSendToPortal =
+              Boolean(onSendForApproval) &&
+              dirPro?.status === "ACCREDITED" &&
+              doctorUser !== null;
+
+            const statusLabel =
+              status === "SIGNED"
+                ? e.signatureMethod === "PORTAL"
+                  ? "Signed via Doctor Portal"
+                  : e.signatureMethod === "IN_PERSON"
+                    ? "Signed in person"
+                    : PROFESSIONAL_STATUS_LABELS.SIGNED
+                : PROFESSIONAL_STATUS_LABELS[status];
+
             return (
               <article key={e.id} className="rounded-md border border-ink/40 bg-paper">
-                <div className="flex items-center justify-between border-b border-rule px-3 py-1.5">
-                  <h3 className="text-sm font-semibold text-ink">Professional #{idx + 1}</h3>
-                  <button
-                    type="button"
-                    onClick={() => removePf(e.id)}
-                    disabled={item10.length <= 1}
-                    className="rounded px-2 py-0.5 text-xs font-semibold text-danger hover:bg-danger-wash disabled:cursor-not-allowed disabled:text-ink-soft disabled:hover:bg-transparent"
-                  >
-                    Remove
-                  </button>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-3 py-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-semibold text-ink">Professional #{idx + 1}</h3>
+                    <span
+                      className={`inline-block rounded-sm border px-2 py-0.5 text-xs font-semibold ${SIGN_STATUS_STYLES[status]}`}
+                    >
+                      {statusLabel}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isPortalSigned && !disabled && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPf(e.id, {
+                            signatureStatus: "NOT_SENT",
+                            signatureMethod: null,
+                            signatureDataUrl: "",
+                            dateSigned: "",
+                            signedByUserId: null,
+                            signedAt: null,
+                          })
+                        }
+                        className="rounded border border-ink/30 px-2 py-0.5 text-xs font-semibold text-ink hover:bg-ground"
+                      >
+                        Unlock to edit
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => removePf(e.id)}
+                      disabled={item10.length <= 1 || isCardLocked}
+                      title={
+                        isCardLocked
+                          ? "Cancel the request or unlock this signed entry before removing"
+                          : undefined
+                      }
+                      className="rounded px-2 py-0.5 text-xs font-semibold text-danger hover:bg-danger-wash disabled:cursor-not-allowed disabled:text-ink-soft disabled:hover:bg-transparent"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
+
+                {status === "REJECTED" && e.rejectionNote && (
+                  <div
+                    role="alert"
+                    className="mx-3 mt-3 rounded border border-danger bg-danger-wash px-3 py-2 text-xs text-danger"
+                  >
+                    <strong>Doctor requested changes:</strong> “{e.rejectionNote}”
+                  </div>
+                )}
+
                 <div className="grid gap-4 p-3 md:grid-cols-[1fr_1fr]">
                   <div className="space-y-3">
-                    <TextField
-                      label="Accreditation No."
-                      value={e.accreditationNo}
-                      onChange={(v) => setPf(e.id, { accreditationNo: formatAccreditationNo(v) })}
-                      issue={issue(`${base}.accreditationNo`)}
-                      reveal={showAllErrors}
-                      inputMode="numeric"
-                      maxLength={16}
-                      placeholder="####-#########-#"
-                    />
                     <div>
-                      <span className="mb-0.5 block text-xs font-medium text-ink-soft">
-                        Signature Over Printed Name
+                      <TextField
+                        label="Accreditation No."
+                        value={e.accreditationNo}
+                        disabled={isCardLocked}
+                        onChange={(v) => {
+                          const formatted = formatAccreditationNo(v);
+                          const matched = findDirectoryProfessional(formatted);
+                          setPf(e.id, {
+                            accreditationNo: formatted,
+                            ...(matched && !e.printedName.trim()
+                              ? { printedName: formatDoctorPrintedName(matched.name) }
+                              : {}),
+                          });
+                        }}
+                        issue={issue(`${base}.accreditationNo`)}
+                        reveal={showAllErrors}
+                        inputMode="numeric"
+                        maxLength={16}
+                        placeholder="####-#########-#"
+                      />
+                      {dirPro && dirPro.status === "ACCREDITED" && doctorUser && (
+                        <p className="mt-1 text-xs font-medium text-link">
+                          ✓ Linked to Doctor account: <strong>{doctorUser.name}</strong> ({dirPro.specialty})
+                        </p>
+                      )}
+                      {dirPro && dirPro.status !== "ACCREDITED" && (
+                        <p className="mt-1 text-xs font-medium text-danger">
+                          ⚠ {dirPro.name}’s accreditation is {dirPro.status.toLowerCase()} — cannot send for portal signing.
+                        </p>
+                      )}
+                      {!dirPro && /^\d{4}-\d{9}-\d$/.test(e.accreditationNo) && (
+                        <p className="mt-1 text-xs text-ink-soft">
+                          Not matched to an accredited Doctor Portal account. Verify the number or use Sign in person.
+                        </p>
+                      )}
+                    </div>
+
+                    <PrintedNameAutocompleteField
+                      listId={`doctor-autocomplete-${e.id}`}
+                      value={e.printedName}
+                      disabled={isCardLocked}
+                      onChange={(printedName) => setPf(e.id, { printedName })}
+                      onSelectDoctor={(accreditationNo, printedName) =>
+                        setPf(e.id, {
+                          accreditationNo,
+                          printedName,
+                          signatureStatus: "NOT_SENT",
+                          signatureDataUrl: "",
+                          dateSigned: "",
+                          rejectionNote: null,
+                        })
+                      }
+                    />
+
+                    <div>
+                      <span className="mb-1 block text-xs font-medium text-ink-soft">
+                        Doctor Approval &amp; Signature
                       </span>
-                      <div className="flex items-stretch gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSigningId(e.id)}
-                          aria-label={e.signatureDataUrl ? "Re-sign" : "Add signature"}
-                          className={`flex h-16 w-40 shrink-0 items-center justify-center overflow-hidden rounded border-2 bg-paper text-xs font-semibold ${
-                            e.signatureDataUrl
-                              ? "border-ink/40 hover:border-green"
-                              : "border-dashed border-green text-link hover:bg-ground"
-                          }`}
-                        >
-                          {e.signatureDataUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={e.signatureDataUrl} alt="Signature" className="h-full w-full object-contain" />
-                          ) : (
-                            "✍ Click to sign"
-                          )}
-                        </button>
-                        {e.signatureDataUrl && (
-                          <div className="flex flex-col justify-center gap-1 text-xs">
+
+                      {status === "SIGNED" ? (
+                        <div className="rounded border border-green bg-ground p-2.5">
+                          <div className="flex flex-wrap items-center gap-3">
+                            <div className="flex h-16 w-44 shrink-0 items-center justify-center overflow-hidden rounded border border-ink/30 bg-paper px-2">
+                              {e.signatureDataUrl ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={e.signatureDataUrl}
+                                  alt={`Signature of ${e.printedName || "doctor"}`}
+                                  className="h-full w-full object-contain"
+                                />
+                              ) : (
+                                <span className="truncate text-sm italic font-semibold text-ink">
+                                  {e.printedName || "Signed"}
+                                </span>
+                              )}
+                            </div>
+                            <div className="space-y-1 text-xs">
+                              <p className="font-semibold text-ink">
+                                {e.signatureMethod === "PORTAL"
+                                  ? "Approved & signed in Doctor Portal"
+                                  : "Signed in person"}
+                              </p>
+                              <p className="text-ink-soft">
+                                Date signed: <strong>{e.dateSigned || "—"}</strong>
+                              </p>
+                              {!isPortalSigned && !disabled && (
+                                <div className="flex gap-3 pt-0.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => setSigningId(e.id)}
+                                    className="font-semibold text-link hover:underline"
+                                  >
+                                    Re-sign
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setPf(e.id, {
+                                        signatureDataUrl: "",
+                                        dateSigned: "",
+                                        signatureStatus: "NOT_SENT",
+                                        signatureMethod: null,
+                                      })
+                                    }
+                                    className="font-semibold text-danger hover:underline"
+                                  >
+                                    Clear signature
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      ) : isPendingDoctor ? (
+                        <div className="space-y-2 rounded border border-yellow-deep bg-notice-wash p-3 text-xs">
+                          <p className="font-semibold text-ink">
+                            Waiting for {doctorUser?.name ?? (e.printedName || "the doctor")} to review and sign in the Doctor Portal.
+                          </p>
+                          <p className="text-ink-soft">
+                            The doctor may review the claim, adjust their printed name or co-pay details, and sign. You can still add another professional below.
+                          </p>
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {canSendToPortal && onSendForApproval && (
+                              <button
+                                type="button"
+                                disabled={disabled || isCardBusy}
+                                onClick={() => onSendForApproval(e.id)}
+                                className="rounded border border-ink/30 bg-paper px-2.5 py-1 text-xs font-semibold text-ink hover:bg-ground disabled:opacity-50"
+                              >
+                                {isCardBusy ? "Sending…" : "Resend request"}
+                              </button>
+                            )}
+                            {onCancelApproval && (
+                              <button
+                                type="button"
+                                disabled={disabled || isCardBusy}
+                                onClick={() => onCancelApproval(e.id)}
+                                className="rounded border border-danger/50 bg-paper px-2.5 py-1 text-xs font-semibold text-danger hover:bg-danger-wash disabled:opacity-50"
+                              >
+                                Cancel request
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-2 rounded border border-dashed border-ink/30 bg-ground p-3">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {onSendForApproval && (
+                              <button
+                                type="button"
+                                disabled={!canSendToPortal || disabled || isCardBusy}
+                                onClick={() => onSendForApproval(e.id)}
+                                className="btn btn-primary text-xs"
+                              >
+                                {isCardBusy
+                                  ? "Sending…"
+                                  : status === "REJECTED"
+                                    ? "Resend for approval"
+                                    : "Send for approval"}
+                              </button>
+                            )}
                             <button
                               type="button"
+                              disabled={disabled || isCardBusy}
                               onClick={() => setSigningId(e.id)}
-                              className="font-semibold text-link hover:underline"
+                              className="rounded border border-ink/40 bg-paper px-3 py-2 text-xs font-semibold text-ink hover:bg-ground disabled:opacity-50"
                             >
-                              Re-sign
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setPf(e.id, { signatureDataUrl: "" })}
-                              className="font-semibold text-danger hover:underline"
-                            >
-                              Remove
+                              ✍ Sign in person
                             </button>
                           </div>
-                        )}
-                      </div>
-                      <div className="mt-2">
-                        <TextField
-                          label="Printed Name"
-                          value={e.printedName}
-                          onChange={(printedName) => setPf(e.id, { printedName })}
-                          placeholder="LAST NAME, FIRST NAME M.I., MD"
+                          <p className="text-xs text-ink-soft">
+                            {canSendToPortal
+                              ? `Sends this CF2 to ${doctorUser!.name}’s Doctor Portal account for signing.`
+                              : "Select an accredited doctor with an active portal account to enable Send for approval, or use Sign in person."}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    {e.signatureMethod === "IN_PERSON" && status === "SIGNED" && (
+                      <div className="max-w-48">
+                        <DateField
+                          label="Date Signed"
+                          value={e.dateSigned}
+                          disabled={disabled}
+                          onChange={(dateSigned) => setPf(e.id, { dateSigned })}
+                          issue={issue(`${base}.dateSigned`)}
+                          reveal={showAllErrors}
                         />
                       </div>
-                    </div>
-                    <div className="max-w-48">
-                      <DateField
-                        label="Date Signed"
-                        value={e.dateSigned}
-                        onChange={(dateSigned) => setPf(e.id, { dateSigned })}
-                        issue={issue(`${base}.dateSigned`)}
-                        reveal={showAllErrors}
-                      />
-                    </div>
+                    )}
                   </div>
 
-                  <fieldset className="space-y-2 rounded border border-rule bg-ground p-3">
+                  <fieldset
+                    disabled={isCardLocked}
+                    className="space-y-2 rounded border border-rule bg-ground p-3 disabled:opacity-75"
+                  >
                     <legend className="px-1 text-xs font-medium text-ink-soft">Details</legend>
                     <label className="flex cursor-pointer items-center gap-2 text-sm">
                       <input
@@ -862,7 +1227,7 @@ export function PartII_8_to_10_Encoder({
                       <TextField
                         label="Co-pay amount (PHP)"
                         value={withCoPay ? e.coPayAmount : ""}
-                        disabled={!withCoPay}
+                        disabled={!withCoPay || isCardLocked}
                         upper={false}
                         prefix="₱"
                         inputMode="decimal"
@@ -883,8 +1248,9 @@ export function PartII_8_to_10_Encoder({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
+            disabled={disabled}
             onClick={addPf}
-            className="rounded border border-ink/30 px-3 py-1.5 text-sm font-semibold text-link hover:bg-ground"
+            className="rounded border border-ink/30 px-3 py-1.5 text-sm font-semibold text-link hover:bg-ground disabled:opacity-50"
           >
             + Add Professional
           </button>
@@ -901,10 +1267,17 @@ export function PartII_8_to_10_Encoder({
       </section>
       {signingId && (
         <SignatureDialog
-          title={`Signature — Professional #${item10.findIndex((p) => p.id === signingId) + 1}`}
+          title={`In-Person Signature — Professional #${item10.findIndex((p) => p.id === signingId) + 1}`}
           onClose={() => setSigningId(null)}
           onSave={(signatureDataUrl) => {
-            setPf(signingId, { signatureDataUrl });
+            const current = item10.find((p) => p.id === signingId);
+            setPf(signingId, {
+              signatureDataUrl,
+              dateSigned: current?.dateSigned || manilaDateMmDdYyyy(new Date().toISOString()),
+              signatureStatus: "SIGNED",
+              signatureMethod: "IN_PERSON",
+              rejectionNote: null,
+            });
             setSigningId(null);
           }}
         />

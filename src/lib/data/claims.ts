@@ -1,5 +1,6 @@
 import "server-only";
 import { isDeepStrictEqual } from "node:util";
+import { hasBeenSentToDoctor } from "@/lib/domain/doctors";
 import type { AuditAction, Claim, PartII, PartIV, User } from "@/lib/domain/types";
 import { withBenefit } from "@/lib/domain/part-iii-a";
 import { approveClaim, editClaim, submitClaim, WorkflowError } from "@/lib/domain/workflow";
@@ -13,6 +14,14 @@ import { readDb, updateDb, withAudit } from "./store";
 function canSee(user: User, claim: Claim): boolean {
   if (user.role === "ADMIN") return true;
   if (user.role === "CLERK") return claim.facilityId === user.facilityId;
+  if (user.role === "DOCTOR") {
+    return (
+      Boolean(user.accreditationNo) &&
+      claim.partII.professionals.some(
+        (pro) => pro.accreditationNo === user.accreditationNo && hasBeenSentToDoctor(pro),
+      )
+    );
+  }
   return claim.memberId === user.memberId && claim.sentAt !== null;
 }
 
@@ -118,9 +127,17 @@ export function deleteClaim(user: User, id: number): void {
   );
 }
 
-export function editAudit(before: Claim, after: Claim, signatureCleared: boolean): AuditAction[] {
+export function editAudit(
+  before: Claim,
+  after: Claim,
+  signatureCleared: boolean,
+  doctorSignatureCleared = false,
+): AuditAction[] {
   if (before === after) return [];
-  return signatureCleared ? ["CLAIM_EDITED", "SIGNATURE_CLEARED_BY_EDIT"] : ["CLAIM_EDITED"];
+  const actions: AuditAction[] = ["CLAIM_EDITED"];
+  if (signatureCleared) actions.push("SIGNATURE_CLEARED_BY_EDIT");
+  if (doctorSignatureCleared) actions.push("DOCTOR_SIGNATURE_CLEARED");
+  return actions;
 }
 
 /** For stages 2.1 and 2.2. Clears the patient's signature when something changed. */
@@ -137,7 +154,10 @@ export function savePartII(user: User, id: number, version: number, partII: Part
         ? { partII, partIIIA: withBenefit(claim.partIIIA, partII, caseRates) }
         : { partII };
     const result = editClaim(claim, edit, now);
-    return { claim: result.claim, audit: editAudit(claim, result.claim, result.signatureCleared) };
+    return {
+      claim: result.claim,
+      audit: editAudit(claim, result.claim, result.signatureCleared, result.doctorSignatureCleared),
+    };
   });
 }
 

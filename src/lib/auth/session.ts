@@ -16,6 +16,7 @@ const SESSION_HOURS = 8;
 export const HOME_PATHS: Record<Role, string> = {
   CLERK: "/main/dashboard",
   PATIENT: "/patient/claims",
+  DOCTOR: "/doctor/claims",
   ADMIN: "/admin/dashboard",
 };
 

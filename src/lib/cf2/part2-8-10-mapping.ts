@@ -1,3 +1,4 @@
+import { getProfessionalSignStatus } from "@/lib/domain/doctors";
 import type { ClaimProfessional, PartII, SpecialPackage } from "@/lib/domain/types";
 import {
   createEmptyDraft,
@@ -27,7 +28,7 @@ export function packagesFromItem8(item8: SpecialConsiderationsState): SpecialPac
   return packages;
 }
 
-function item8FromPartII(partII: PartII): SpecialConsiderationsState {
+export function item8FromPartII(partII: PartII): SpecialConsiderationsState {
   if (partII.item8Details) return partII.item8Details;
   // Claims created before the encoder (e.g. seed data) only have the package flags.
   const item8 = createEmptySpecialConsiderations();
@@ -45,13 +46,19 @@ function item8FromPartII(partII: PartII): SpecialConsiderationsState {
 export function draftFromPartII(partII: PartII): CF2PartII_8_to_10_Draft {
   const empty = createEmptyDraft();
   const item10 = partII.professionals.map((pro, index) => ({
-    ...createProfessionalEntry(`pf-${index + 1}`),
+    ...createProfessionalEntry(pro.id ?? `pf-${index + 1}`),
     accreditationNo: pro.accreditationNo,
     printedName: pro.name,
     signatureDataUrl: pro.signatureDataUrl ?? "",
     dateSigned: pro.dateSigned ?? "",
     coPayMode: pro.coPay === null ? ("NO_COPAY" as const) : ("WITH_COPAY" as const),
     coPayAmount: pro.coPay === null ? "" : String(pro.coPay),
+    signatureStatus: getProfessionalSignStatus(pro),
+    signatureMethod: pro.signatureMethod ?? null,
+    sentForSignatureAt: pro.sentForSignatureAt ?? null,
+    signedByUserId: pro.signedByUserId ?? null,
+    signedAt: pro.signedAt ?? null,
+    rejectionNote: pro.rejectionNote ?? null,
   }));
   return {
     item8: item8FromPartII(partII),
@@ -68,11 +75,18 @@ export function applyDraftToPartII(partII: PartII, draft: CF2PartII_8_to_10_Draf
   const professionals: ClaimProfessional[] = draft.item10
     .filter((e) => e.accreditationNo.trim() || e.printedName.trim())
     .map((e) => ({
+      id: e.id,
       accreditationNo: formatAccreditationNo(e.accreditationNo),
       name: e.printedName.trim(),
       coPay: e.coPayMode === "WITH_COPAY" ? parseAmount(e.coPayAmount) : null,
       signatureDataUrl: e.signatureDataUrl || undefined,
       dateSigned: e.dateSigned || undefined,
+      signatureStatus: e.signatureStatus ?? (e.signatureDataUrl || e.dateSigned ? "SIGNED" : "NOT_SENT"),
+      signatureMethod: e.signatureMethod ?? null,
+      sentForSignatureAt: e.sentForSignatureAt ?? null,
+      signedByUserId: e.signedByUserId ?? null,
+      signedAt: e.signedAt ?? null,
+      rejectionNote: e.rejectionNote ?? null,
     }));
   return {
     ...partII,

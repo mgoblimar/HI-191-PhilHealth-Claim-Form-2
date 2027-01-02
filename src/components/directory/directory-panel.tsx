@@ -1,10 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export interface DetailField {
   label: string;
   value: ReactNode;
+}
+
+export interface DirectoryFilterDefinition<T> {
+  id: string;
+  label: string;
+  allLabel: string;
+  getValue: (row: T) => string;
+  /** Fixed options in display order; when omitted, unique sorted values are derived from loaded rows. */
+  options?: { value: string; label: string }[];
 }
 
 export interface PanelDefinition<T> {
@@ -12,6 +21,7 @@ export interface PanelDefinition<T> {
   searchPlaceholder: string;
   noun: string;
   nounPlural?: string;
+  filters?: DirectoryFilterDefinition<T>[];
   columns: { header: string; cell: (row: T) => ReactNode; className?: string }[];
   rowKey: (row: T) => string;
   detail: (row: T) => { title: string; subtitle: string; fields: DetailField[] };
@@ -35,7 +45,7 @@ interface Outcome<T> {
   error: string | null;
 }
 
-/** Search box, table, pagination and the read-only detail drawer for one list. */
+/** Search box, filters, table, pagination and the read-only detail drawer for one list. */
 export function DirectoryPanel<T>({
   definition,
   fetchRows,
@@ -44,16 +54,37 @@ export function DirectoryPanel<T>({
   fetchRows: (query?: string) => Promise<T[]>;
 }) {
   const [input, setInput] = useState("");
+  const [selectedFilters, setSelectedFilters] = useState<Record<string, string>>({});
+  const [knownOptions, setKnownOptions] = useState<Record<string, string[]>>({});
   const [page, setPage] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [selected, setSelected] = useState<T | null>(null);
   const [outcome, setOutcome] = useState<Outcome<T> | null>(null);
   const query = useDebounced(input.trim(), 300);
+  const filterDefs = useMemo(() => definition.filters ?? [], [definition.filters]);
 
   useEffect(() => {
     let cancelled = false;
     fetchRows(query)
-      .then((rows) => !cancelled && setOutcome({ query, attempt, rows, error: null }))
+      .then((rows) => {
+        if (cancelled) return;
+        setOutcome({ query, attempt, rows, error: null });
+        if (filterDefs.length > 0) {
+          setKnownOptions((prev) => {
+            const next = { ...prev };
+            for (const f of filterDefs) {
+              if (f.options) continue;
+              const merged = new Set(prev[f.id] ?? []);
+              for (const row of rows) {
+                const val = f.getValue(row).trim();
+                if (val) merged.add(val);
+              }
+              next[f.id] = [...merged].sort((a, b) => a.localeCompare(b));
+            }
+            return next;
+          });
+        }
+      })
       .catch(
         (error: unknown) =>
           !cancelled &&
@@ -67,50 +98,119 @@ export function DirectoryPanel<T>({
     return () => {
       cancelled = true;
     };
-  }, [fetchRows, query, attempt]);
+  }, [fetchRows, filterDefs, query, attempt]);
 
   const loading = !outcome || outcome.query !== query || outcome.attempt !== attempt;
-  const rows = outcome?.rows ?? [];
+  const fetchedRows = useMemo(() => outcome?.rows ?? [], [outcome]);
+
+  const activeFilterEntries = useMemo(
+    () => Object.entries(selectedFilters).filter(([, val]) => Boolean(val)),
+    [selectedFilters],
+  );
+  const hasActiveFilters = Boolean(input.trim() || activeFilterEntries.length > 0);
+
+  const rows = useMemo(() => {
+    if (activeFilterEntries.length === 0) return fetchedRows;
+    return fetchedRows.filter((row) =>
+      filterDefs.every((f) => {
+        const chosen = selectedFilters[f.id];
+        if (!chosen) return true;
+        return f.getValue(row) === chosen;
+      }),
+    );
+  }, [activeFilterEntries.length, fetchedRows, filterDefs, selectedFilters]);
+
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount - 1);
   const visible = rows.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
   const columnCount = definition.columns.length;
+  const pluralNoun = definition.nounPlural ?? `${definition.noun}s`;
+
+  function clearAll() {
+    setInput("");
+    setSelectedFilters({});
+    setPage(0);
+  }
 
   return (
     <section className="panel">
-      <div className="mb-4 flex flex-wrap items-end gap-3">
-        <label className="min-w-0 flex-1 sm:max-w-md">
-          <span className="text-sm font-medium">{definition.searchLabel}</span>
-          <span className="relative mt-1 block">
-            <input
-              type="search"
-              value={input}
-              onChange={(event) => {
-                setInput(event.target.value);
-                setPage(0);
-              }}
-              placeholder={definition.searchPlaceholder}
-              autoComplete="off"
-              className="field pr-10"
-            />
-            {input && (
-              <button
-                type="button"
-                aria-label="Clear search"
-                onClick={() => {
-                  setInput("");
+      <div className="mb-4 space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <label className="min-w-64 flex-1 sm:max-w-lg">
+            <span className="text-xs font-semibold text-ink-soft">{definition.searchLabel}</span>
+            <span className="relative mt-1 block">
+              <input
+                type="search"
+                value={input}
+                onChange={(event) => {
+                  setInput(event.target.value);
                   setPage(0);
                 }}
-                className="absolute inset-y-0 right-0 px-3 text-lg text-ink-soft hover:text-ink"
-              >
-                ×
+                placeholder={definition.searchPlaceholder}
+                autoComplete="off"
+                className="field pr-10"
+              />
+              {input && (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setInput("");
+                    setPage(0);
+                  }}
+                  className="absolute inset-y-0 right-0 px-3 text-lg text-ink-soft hover:text-ink"
+                >
+                  ×
+                </button>
+              )}
+            </span>
+          </label>
+
+          <div className="flex items-center gap-3">
+            {hasActiveFilters && (
+              <button type="button" onClick={clearAll} className="btn btn-secondary">
+                Reset filters
               </button>
             )}
-          </span>
-        </label>
-        <p role="status" className="pb-2 text-sm text-ink-soft">
-          {loading ? "Searching…" : `${rows.length} ${rows.length === 1 ? definition.noun : (definition.nounPlural ?? definition.noun + "s")}`}
-        </p>
+            <p role="status" className="pb-2 text-sm text-ink-soft tabular-nums">
+              {loading
+                ? "Searching…"
+                : `${rows.length} ${rows.length === 1 ? definition.noun : pluralNoun}`}
+            </p>
+          </div>
+        </div>
+
+        {filterDefs.length > 0 && (
+          <div className="grid gap-3 sm:grid-cols-3">
+            {filterDefs.map((filter) => {
+              const currentValue = selectedFilters[filter.id] ?? "";
+              const options =
+                filter.options ??
+                (knownOptions[filter.id] ?? []).map((val) => ({ value: val, label: val }));
+              return (
+                <label key={filter.id} className="min-w-0">
+                  <span className="text-xs font-semibold text-ink-soft">{filter.label}</span>
+                  <select
+                    value={currentValue}
+                    onChange={(event) => {
+                      const nextVal = event.target.value;
+                      setSelectedFilters((prev) => ({ ...prev, [filter.id]: nextVal }));
+                      setPage(0);
+                    }}
+                    className="field mt-1"
+                  >
+                    <option value="">{filter.allLabel}</option>
+                    {options.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {!loading && outcome?.error ? (
@@ -168,15 +268,15 @@ export function DirectoryPanel<T>({
               {!loading && rows.length === 0 && (
                 <tr>
                   <td colSpan={columnCount} className="py-8 text-center text-ink-soft">
-                    {query ? (
+                    {hasActiveFilters ? (
                       <>
-                        No {definition.nounPlural ?? definition.noun + "s"} match “{query}”.{" "}
-                        <button type="button" className="link" onClick={() => setInput("")}>
-                          Clear search
+                        No {pluralNoun} match the current search or filters.{" "}
+                        <button type="button" className="link" onClick={clearAll}>
+                          Clear filters
                         </button>
                       </>
                     ) : (
-                      `No ${definition.nounPlural ?? definition.noun + "s"} to show.`
+                      `No ${pluralNoun} to show.`
                     )}
                   </td>
                 </tr>

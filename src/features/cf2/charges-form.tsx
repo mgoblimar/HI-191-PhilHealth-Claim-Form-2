@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { saveCharges } from "@/app/actions/part-iii";
 import { Notice } from "@/components/ui";
+import { getProfessionalSignStatus } from "@/lib/domain/doctors";
 import { peso } from "@/lib/domain/format";
 import { pfCoPayWarning, totalsOf, validatePartIIIA } from "@/lib/domain/part-iii-a";
 import type {
@@ -81,9 +82,17 @@ function ChargesEditor({
   const totals = totalsOf(partIIIA);
   const errors = validatePartIIIA(partIIIA);
   const isUnreadable = hasUnreadableAmount(state);
+  const unsignedDoctors = professionals.filter((pro) => getProfessionalSignStatus(pro) !== "SIGNED");
   const problems = [
     ...(isUnreadable ? ["Fix the amounts marked in red."] : []),
     ...Object.values(errors),
+    ...(unsignedDoctors.length > 0
+      ? [
+          `All listed accredited professionals in Part II Item 10 must sign before sending to the patient (${unsignedDoctors
+            .map((d) => d.name || d.accreditationNo || "Unnamed professional")
+            .join(", ")}).`,
+        ]
+      : []),
   ];
   const warning = totals.pf.coPay > 0 || professionals.length > 0
     ? pfCoPayWarning(totals.pf.coPay, professionals)

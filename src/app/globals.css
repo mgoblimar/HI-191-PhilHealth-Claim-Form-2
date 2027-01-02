@@ -74,6 +74,11 @@
     outline: 3px solid var(--link);
     outline-offset: 2px;
   }
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
 }
 
 @layer components {
