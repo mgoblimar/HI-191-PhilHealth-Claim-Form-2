@@ -2,7 +2,7 @@
 
 A web app for encoding and managing PhilHealth Claim Form 2 (CF2, revised September 2018). Machine problem for HI 191. This is a class project, not an official PhilHealth system.
 
-**Status:** portals, sign-in and the claim workflow run on mock data. Pages that still need their owner are marked "For … to build".
+**Status:** portals, sign-in, the claim workflow and reports run on mock data. Pages that still need their owner are marked "For … to build".
 
 ## Stack
 
