@@ -82,17 +82,17 @@ enum SignReason {
 }
 
 model Users {
-  id         Int          @id @default(autoincrement())
+  id         Int             @id @default(autoincrement())
   /// Supabase Auth user id
-  authId     String?      @unique @db.Uuid
+  authId     String?         @unique @db.Uuid
   name       String
   role       Role
   /// Clerks only. Belongs to the Health Facility group's table, so no foreign key.
   facilityId String?
   /// Patients only. Belongs to the PhilHealth Member group's table, so no foreign key.
   memberId   String?
-  claims     ClaimForm2[] @relation("CreatedBy")
-  signed     ClaimForm2[] @relation("SignedBy")
+  claims     ClaimForm2[]
+  consents   MemberConsent[]
   auditLogs  AuditLogs[]
 
   @@schema("cf2")
@@ -106,7 +106,7 @@ model ClaimForm2 {
   status          ClaimStatus @default(DRAFT)
   version         Int         @default(1)
   createdByUserId Int
-  createdBy       Users       @relation("CreatedBy", fields: [createdByUserId], references: [id])
+  createdBy       Users       @relation(fields: [createdByUserId], references: [id])
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
   sentAt          DateTime?
@@ -116,50 +116,8 @@ model ClaimForm2 {
   // Part II items 1 to 7: Je adds the columns here.
   // Part II items 8 to 10: MacB adds the columns here.
 
-  // Part III-A. Co-pays and the option are computed by computePartIIIA on every save.
-  /// Amounts per SOA line (HciBreakdown), null when the total was typed
-  hciBreakdown         Json?
-  hciActualCharges     Decimal?     @db.Decimal(12, 2)
-  hciDiscountType      DiscountType @default(NONE)
-  hciDiscountAmount    Decimal      @default(0) @db.Decimal(12, 2)
-  hciBenefitAmount     Decimal      @default(0) @db.Decimal(12, 2)
-  hciCoPay             Decimal      @default(0) @db.Decimal(12, 2)
-  hciPaidByMember      Boolean      @default(false)
-  hciPaidByHmo         Boolean      @default(false)
-  hciPaidByOthers      String?
-  /// Fee per doctor, null when the total was typed
-  pfLines              Json?
-  pfActualCharges      Decimal?     @db.Decimal(12, 2)
-  pfDiscountType       DiscountType @default(NONE)
-  pfDiscountAmount     Decimal      @default(0) @db.Decimal(12, 2)
-  pfBenefitAmount      Decimal      @default(0) @db.Decimal(12, 2)
-  pfCoPay              Decimal      @default(0) @db.Decimal(12, 2)
-  pfPaidByMember       Boolean      @default(false)
-  pfPaidByHmo          Boolean      @default(false)
-  pfPaidByOthers       String?
-  /// Null means "None"
-  drugsSuppliesOutside Decimal?     @db.Decimal(12, 2)
-  /// Null means "None"
-  diagnosticsOutside   Decimal?     @db.Decimal(12, 2)
-  /// 1 or 2
-  partIIIOption        Int?
-
-  // Part III-B
-  signerType           SignerType?
-  signerPrintedName    String?
-  signatureStyle       SignatureStyle?
-  signatureImagePath   String?
-  thumbmarkUsed        Boolean         @default(false)
-  assistingHciRep      String?
-  repRelationship      Relationship?
-  repRelationshipOther String?
-  repReason            SignReason?
-  repReasonOther       String?
-  signingMethod        SigningMethod?
-  consentScanPath      String?
-  signedByUserId       Int?
-  signedBy             Users?          @relation("SignedBy", fields: [signedByUserId], references: [id])
-  signedAt             DateTime?
+  charges ClaimCharges?
+  consent MemberConsent?
 
   // Patient report and in-app notice
   correctionParts      String[]
@@ -172,6 +130,65 @@ model ClaimForm2 {
 
   @@index([facilityId, status])
   @@index([memberId])
+  @@schema("cf2")
+}
+
+/// Part III-A. One row per claim, added when the charges are first saved. Co-pays
+/// and the option are computed by computePartIIIA on every save.
+model ClaimCharges {
+  claimId              Int          @id
+  claim                ClaimForm2   @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  /// Amounts per SOA line (HciBreakdown), null when the total was typed
+  hciBreakdown         Json?
+  hciActualCharges     Decimal      @db.Decimal(12, 2)
+  hciDiscountType      DiscountType @default(NONE)
+  hciDiscountAmount    Decimal      @default(0) @db.Decimal(12, 2)
+  hciBenefitAmount     Decimal      @default(0) @db.Decimal(12, 2)
+  hciCoPay             Decimal      @default(0) @db.Decimal(12, 2)
+  hciPaidByMember      Boolean      @default(false)
+  hciPaidByHmo         Boolean      @default(false)
+  hciPaidByOthers      String?
+  /// Fee per doctor, null when the total was typed
+  pfLines              Json?
+  pfActualCharges      Decimal      @db.Decimal(12, 2)
+  pfDiscountType       DiscountType @default(NONE)
+  pfDiscountAmount     Decimal      @default(0) @db.Decimal(12, 2)
+  pfBenefitAmount      Decimal      @default(0) @db.Decimal(12, 2)
+  pfCoPay              Decimal      @default(0) @db.Decimal(12, 2)
+  pfPaidByMember       Boolean      @default(false)
+  pfPaidByHmo          Boolean      @default(false)
+  pfPaidByOthers       String?
+  /// Null means "None"
+  drugsSuppliesOutside Decimal?     @db.Decimal(12, 2)
+  /// Null means "None"
+  diagnosticsOutside   Decimal?     @db.Decimal(12, 2)
+  /// 1 or 2
+  partIIIOption        Int
+
+  @@schema("cf2")
+}
+
+/// Part III-B. A row exists only while the claim is signed: an edit that clears
+/// the signature deletes it.
+model MemberConsent {
+  claimId              Int             @id
+  claim                ClaimForm2      @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  signerType           SignerType
+  signerPrintedName    String
+  signatureStyle       SignatureStyle?
+  signatureImagePath   String?
+  thumbmarkUsed        Boolean         @default(false)
+  assistingHciRep      String?
+  repRelationship      Relationship?
+  repRelationshipOther String?
+  repReason            SignReason?
+  repReasonOther       String?
+  signingMethod        SigningMethod
+  consentScanPath      String?
+  signedByUserId       Int
+  signedBy             Users           @relation(fields: [signedByUserId], references: [id])
+  signedAt             DateTime
+
   @@schema("cf2")
 }
 
